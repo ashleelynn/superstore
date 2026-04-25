@@ -1,0 +1,2407 @@
+{
+  "store": "Trader Joe's - Union Square (142 E 14th St)",
+  "n_categories": 10,
+  "n_products": 300,
+  "products": [
+    {
+      "category": "FROZEN",
+      "name": "Mandarin Orange Chicken",
+      "price": 5.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.95,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "FROZEN",
+      "name": "Cauliflower Gnocchi",
+      "price": 2.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.88,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "FROZEN",
+      "name": "Vegetable Fried Rice",
+      "price": 3.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.65,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "FROZEN",
+      "name": "Chicken Tikka Masala",
+      "price": 4.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.78,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "FROZEN",
+      "name": "Hold the Cone Mini Ice Cream Cones",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.72,
+      "impulse_score": 0.85
+    },
+    {
+      "category": "FROZEN",
+      "name": "Joe-Joe's Ice Cream Sandwiches",
+      "price": 3.49,
+      "margin_pct": 0.43,
+      "destination_score": 0.55,
+      "impulse_score": 0.78
+    },
+    {
+      "category": "FROZEN",
+      "name": "Frozen Cheese Pizza",
+      "price": 4.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.5,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "FROZEN",
+      "name": "Pizza Margherita",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.62,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "FROZEN",
+      "name": "Frozen Brown Rice",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.6,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "FROZEN",
+      "name": "Shrimp Stir Fry",
+      "price": 6.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.68,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "FROZEN",
+      "name": "Mahi Mahi Burgers",
+      "price": 4.99,
+      "margin_pct": 0.34,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "FROZEN",
+      "name": "Frozen Wild Salmon Fillets",
+      "price": 9.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.7,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "FROZEN",
+      "name": "Korean Beef Short Ribs",
+      "price": 12.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.65,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "FROZEN",
+      "name": "Hash Brown Patties",
+      "price": 2.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.4,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "FROZEN",
+      "name": "Mini Chicken Tacos",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.6,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "FROZEN",
+      "name": "Soy Chorizo",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.62,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "FROZEN",
+      "name": "Vegetable Pad Thai",
+      "price": 3.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.58,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "FROZEN",
+      "name": "Mac & Cheese Bites",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "FROZEN",
+      "name": "Chocolate Croissants",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "FROZEN",
+      "name": "Pain Au Chocolat",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.72,
+      "impulse_score": 0.62
+    },
+    {
+      "category": "FROZEN",
+      "name": "Frozen Mango Chunks",
+      "price": 3.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.5,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "FROZEN",
+      "name": "Wild Blueberries",
+      "price": 4.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "FROZEN",
+      "name": "Riced Cauliflower",
+      "price": 2.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.62,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "FROZEN",
+      "name": "Pesto Tortellini",
+      "price": 3.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "FROZEN",
+      "name": "Beef Bulgogi",
+      "price": 7.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.62,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "FROZEN",
+      "name": "Garlic Naan",
+      "price": 2.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.65,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "FROZEN",
+      "name": "Frozen Edamame",
+      "price": 1.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "FROZEN",
+      "name": "Trader Ming's Potstickers",
+      "price": 3.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.78,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "FROZEN",
+      "name": "Vanilla Bean Ice Cream",
+      "price": 3.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "FROZEN",
+      "name": "Mini Beef Tacos",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Sparkling Water Pamplemousse",
+      "price": 0.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.85,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Sparkling Yuzu Lime",
+      "price": 0.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Sparkling Black Cherry",
+      "price": 0.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.7,
+      "impulse_score": 0.62
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Cold Brew Coffee Concentrate",
+      "price": 5.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.65,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Sparkling Coffee",
+      "price": 1.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.6,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Honey Green Tea",
+      "price": 1.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Spindrift Style Sparkling Lemon",
+      "price": 0.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Organic Orange Juice",
+      "price": 4.49,
+      "margin_pct": 0.3,
+      "destination_score": 0.5,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "100% Apple Juice",
+      "price": 2.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.4,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Lemonade Quart",
+      "price": 1.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.45,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Coconut Water",
+      "price": 1.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.5,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Ginger Brew Soda",
+      "price": 0.79,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Italian Sparkling Mineral Water",
+      "price": 1.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.42,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Kombucha Ginger",
+      "price": 2.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Almond Beverage Vanilla",
+      "price": 2.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Soy Milk Original",
+      "price": 2.49,
+      "margin_pct": 0.32,
+      "destination_score": 0.35,
+      "impulse_score": 0.18
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Sparkling Apple Cider",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.5,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Cherry Cider Sparkling",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Joe's Cola 12-pack",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.5,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Joe's Root Beer 12-pack",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.48,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Sparkling Cranberry",
+      "price": 0.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.45,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Iced Tea Unsweetened",
+      "price": 1.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.35,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Mango Black Tea",
+      "price": 2.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.42,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Energy Drink Watermelon",
+      "price": 1.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Vanilla Almond Latte (canned)",
+      "price": 2.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.5,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Sparkling Yerba Mate",
+      "price": 1.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Pomegranate Juice",
+      "price": 5.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.5,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Tart Cherry Juice",
+      "price": 4.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.55,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Hot Cocoa Mix",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.45,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "BEVERAGES",
+      "name": "Spiced Cider (seasonal)",
+      "price": 3.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.62,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "SNACKS",
+      "name": "Everything But the Bagel Crackers",
+      "price": 3.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.85,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "SNACKS",
+      "name": "Plantain Chips",
+      "price": 1.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.72,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "SNACKS",
+      "name": "Veggie & Flaxseed Tortilla Chips",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "SNACKS",
+      "name": "Organic Yellow Corn Tortilla Chips",
+      "price": 1.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "SNACKS",
+      "name": "Trader Joe's Kettle Cooked Potato Chips",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "SNACKS",
+      "name": "Olive Oil Popcorn",
+      "price": 2.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.65,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "SNACKS",
+      "name": "Movie Theater Popcorn",
+      "price": 2.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.6
+    },
+    {
+      "category": "SNACKS",
+      "name": "Dark Chocolate Almonds",
+      "price": 5.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.78,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "SNACKS",
+      "name": "Raw Almonds (1lb)",
+      "price": 6.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.55,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "SNACKS",
+      "name": "Roasted Salted Cashews",
+      "price": 5.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.5,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "SNACKS",
+      "name": "Pistachios In-Shell",
+      "price": 6.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.5,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "SNACKS",
+      "name": "Trail Mix Go Raw",
+      "price": 4.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.45,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "SNACKS",
+      "name": "Dark Chocolate Peanut Butter Cups",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.85,
+      "impulse_score": 0.8
+    },
+    {
+      "category": "SNACKS",
+      "name": "Joe-Joe's Chocolate Sandwich Cookies",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.75,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "SNACKS",
+      "name": "Speculoos Cookie Butter",
+      "price": 3.99,
+      "margin_pct": 0.48,
+      "destination_score": 0.95,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "SNACKS",
+      "name": "Cookie Butter Cookies",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.6
+    },
+    {
+      "category": "SNACKS",
+      "name": "Scandinavian Swimmers Gummy Candy",
+      "price": 3.99,
+      "margin_pct": 0.5,
+      "destination_score": 0.78,
+      "impulse_score": 0.85
+    },
+    {
+      "category": "SNACKS",
+      "name": "Honey Sesame Cashews",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.6,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "SNACKS",
+      "name": "Inner Peas Snack",
+      "price": 1.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "SNACKS",
+      "name": "Rice Crackers Asian Mix",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "SNACKS",
+      "name": "Crispy Crunchy Chocolate Chip Cookies",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "SNACKS",
+      "name": "Pretzel Slims Everything",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "SNACKS",
+      "name": "Sea Salt & Vinegar Pita Crackers",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "SNACKS",
+      "name": "Multigrain Crackers Raisin Rosemary",
+      "price": 3.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "SNACKS",
+      "name": "Greek Chickpeas (Bombay)",
+      "price": 1.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.45,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "SNACKS",
+      "name": "Freeze Dried Strawberries",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.62,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "SNACKS",
+      "name": "Banana Chips",
+      "price": 1.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.4,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "SNACKS",
+      "name": "Dried Mango",
+      "price": 4.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "SNACKS",
+      "name": "Beef Jerky Original",
+      "price": 6.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "SNACKS",
+      "name": "Turkey Stick",
+      "price": 1.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "DAIRY",
+      "name": "Organic Whole Milk (half gal)",
+      "price": 4.49,
+      "margin_pct": 0.22,
+      "destination_score": 0.45,
+      "impulse_score": 0.1
+    },
+    {
+      "category": "DAIRY",
+      "name": "2% Reduced Fat Milk (gal)",
+      "price": 4.29,
+      "margin_pct": 0.2,
+      "destination_score": 0.4,
+      "impulse_score": 0.1
+    },
+    {
+      "category": "DAIRY",
+      "name": "Oat Milk Original",
+      "price": 2.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.55,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "Almond Milk Unsweetened",
+      "price": 2.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.5,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "Greek Nonfat Yogurt Plain (32oz)",
+      "price": 3.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.5,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "DAIRY",
+      "name": "French Village Vanilla Yogurt",
+      "price": 2.99,
+      "margin_pct": 0.35,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "DAIRY",
+      "name": "Whipped Cream Cheese",
+      "price": 2.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "Cage Free Eggs (dozen)",
+      "price": 3.49,
+      "margin_pct": 0.2,
+      "destination_score": 0.55,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "DAIRY",
+      "name": "Organic Brown Eggs (dozen)",
+      "price": 4.99,
+      "margin_pct": 0.22,
+      "destination_score": 0.5,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "DAIRY",
+      "name": "Kerrygold Style Salted Butter",
+      "price": 3.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "Cultured Salted Butter",
+      "price": 3.49,
+      "margin_pct": 0.32,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "Sour Cream",
+      "price": 2.29,
+      "margin_pct": 0.34,
+      "destination_score": 0.3,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "DAIRY",
+      "name": "Cottage Cheese 4%",
+      "price": 2.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.42,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "DAIRY",
+      "name": "Crumbled Feta",
+      "price": 3.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "DAIRY",
+      "name": "Mozzarella Shredded",
+      "price": 3.49,
+      "margin_pct": 0.34,
+      "destination_score": 0.42,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "Sharp Cheddar Block",
+      "price": 4.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "String Cheese 12-pack",
+      "price": 3.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "DAIRY",
+      "name": "Half & Half Quart",
+      "price": 2.49,
+      "margin_pct": 0.28,
+      "destination_score": 0.3,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "DAIRY",
+      "name": "Heavy Whipping Cream",
+      "price": 2.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.32,
+      "impulse_score": 0.18
+    },
+    {
+      "category": "DAIRY",
+      "name": "Plain Kefir",
+      "price": 3.49,
+      "margin_pct": 0.34,
+      "destination_score": 0.4,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "DAIRY",
+      "name": "Vanilla Skyr",
+      "price": 1.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.45,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "DAIRY",
+      "name": "Coconut Yogurt",
+      "price": 3.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.45,
+      "impulse_score": 0.28
+    },
+    {
+      "category": "DAIRY",
+      "name": "Lactose Free Milk",
+      "price": 3.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.38,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "DAIRY",
+      "name": "Goat Milk Cheddar",
+      "price": 5.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.5,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "DAIRY",
+      "name": "Pumpkin Cream Cheese (seasonal)",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.62,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "DAIRY",
+      "name": "Crescent Roll Dough",
+      "price": 3.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.45,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "DAIRY",
+      "name": "Pizza Dough Plain",
+      "price": 1.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "DAIRY",
+      "name": "Mascarpone",
+      "price": 4.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.5,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "DAIRY",
+      "name": "Ricotta Whole Milk",
+      "price": 3.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "DAIRY",
+      "name": "Lemon Curd",
+      "price": 4.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.45,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Marinara Sauce",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Vodka Sauce",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PANTRY",
+      "name": "Bolognese Sauce",
+      "price": 4.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.62,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Pasta Penne",
+      "price": 1.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Spaghetti",
+      "price": 1.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Brown Rice Penne (gluten free)",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Canned Black Beans",
+      "price": 0.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Canned Chickpeas",
+      "price": 0.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Diced Tomatoes",
+      "price": 1.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.42,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Tomato Paste",
+      "price": 0.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Tuna in Olive Oil",
+      "price": 1.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.5,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Wild Albacore Tuna",
+      "price": 2.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.55,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Canned Coconut Milk",
+      "price": 1.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.62,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Tomato Soup with Roasted Red Pepper",
+      "price": 3.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Vegetable Broth",
+      "price": 2.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Chicken Broth",
+      "price": 2.49,
+      "margin_pct": 0.36,
+      "destination_score": 0.5,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "White Bean & Basil Hummus",
+      "price": 3.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "PANTRY",
+      "name": "Lentils Steamed Pouch",
+      "price": 2.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PANTRY",
+      "name": "Quinoa Tri-Color",
+      "price": 4.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.5,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Brown Basmati Rice",
+      "price": 3.49,
+      "margin_pct": 0.34,
+      "destination_score": 0.42,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Olive Oil Extra Virgin (Spanish)",
+      "price": 6.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.62,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Balsamic Vinegar",
+      "price": 3.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Honey 12oz",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.5,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Maple Syrup",
+      "price": 8.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.62,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PANTRY",
+      "name": "Crunchy Almond Butter",
+      "price": 5.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Peanut Butter Creamy",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Strawberry Preserves",
+      "price": 2.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.4,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PANTRY",
+      "name": "Organic Stone Ground Mustard",
+      "price": 1.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.35,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Mayonnaise with Olive Oil",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PANTRY",
+      "name": "Ketchup Organic",
+      "price": 2.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Soyaki Sauce",
+      "price": 3.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Island Soyaki Sauce",
+      "price": 3.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.65,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Yuzu Hot Sauce",
+      "price": 3.99,
+      "margin_pct": 0.48,
+      "destination_score": 0.75,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Sriracha Sauce",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.6,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Korean Beefless Bulgogi",
+      "price": 4.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.62,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Thai Red Curry Sauce",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.6,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Indian Simmer Sauce Tikka Masala",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.65,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Garlic Spread Dip",
+      "price": 3.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.7,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Tahini Sauce",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Soy Sauce Reduced Sodium",
+      "price": 1.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.4,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Coconut Aminos",
+      "price": 4.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Italian Bomba Hot Pepper Sauce",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.72,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Chili Onion Crunch",
+      "price": 3.99,
+      "margin_pct": 0.5,
+      "destination_score": 0.92,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Everything But the Bagel Sesame Seasoning",
+      "price": 1.99,
+      "margin_pct": 0.55,
+      "destination_score": 0.95,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Everything But the Elote Seasoning",
+      "price": 2.99,
+      "margin_pct": 0.5,
+      "destination_score": 0.78,
+      "impulse_score": 0.62
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Umami Mushroom Seasoning Blend",
+      "price": 2.99,
+      "margin_pct": 0.5,
+      "destination_score": 0.85,
+      "impulse_score": 0.6
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "21 Seasoning Salute",
+      "price": 2.49,
+      "margin_pct": 0.5,
+      "destination_score": 0.75,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Pizza Seasoning",
+      "price": 2.49,
+      "margin_pct": 0.48,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Curry Powder",
+      "price": 2.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.45,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Garam Masala",
+      "price": 2.49,
+      "margin_pct": 0.48,
+      "destination_score": 0.5,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Furikake Japanese Seasoning",
+      "price": 2.99,
+      "margin_pct": 0.48,
+      "destination_score": 0.65,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Miso Ginger Broth",
+      "price": 2.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Pad Thai Sauce",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Mango Ginger Chutney",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Fig Butter",
+      "price": 3.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.65,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Olive Tapenade",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Roasted Red Pepper Spread",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Salsa Verde",
+      "price": 1.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.62,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Corn & Chile Tomato-less Salsa",
+      "price": 2.49,
+      "margin_pct": 0.48,
+      "destination_score": 0.78,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "INTERNATIONAL",
+      "name": "Pepperoncini Sliced",
+      "price": 2.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.4,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Joe's Dark Coffee Whole Bean",
+      "price": 7.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.62,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Bay Blend Whole Bean Coffee",
+      "price": 7.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.65,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "French Roast Coffee",
+      "price": 6.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Wake Up Blend",
+      "price": 6.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Single Origin Costa Rica Coffee",
+      "price": 8.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.18
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Instant Cold Brew Coffee",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Earl Grey Tea Bags",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.42,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Organic English Breakfast Tea",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Chamomile Tea",
+      "price": 2.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Matcha Green Tea Latte Mix",
+      "price": 5.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "High Fiber Cereal",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Multigrain O's Cereal",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.42,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Maple Brown Sugar Oatmeal",
+      "price": 2.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.4,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Steel Cut Oats",
+      "price": 3.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Pumpkin Granola (seasonal)",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Vanilla Almond Granola",
+      "price": 3.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Toaster Pastries Strawberry",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Frozen Waffles Multigrain",
+      "price": 1.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.4,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Mini Pancakes Frozen",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Maple Sausage Patties",
+      "price": 4.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Chicken Apple Sausage",
+      "price": 4.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.55,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Plain Bagels (6-pack)",
+      "price": 2.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Everything Bagels",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.72,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Cream Cheese Spread",
+      "price": 2.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Smoked Salmon Lox",
+      "price": 5.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Honey Greek Yogurt 4-pack",
+      "price": 3.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.5,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Chai Tea Latte Concentrate",
+      "price": 4.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Coffee Liqueur Truffles (seasonal)",
+      "price": 4.99,
+      "margin_pct": 0.5,
+      "destination_score": 0.62,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Pumpkin Spice Coffee (seasonal)",
+      "price": 7.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.85,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BREAKFAST_COFFEE",
+      "name": "Espresso Pillows Candy",
+      "price": 2.99,
+      "margin_pct": 0.5,
+      "destination_score": 0.55,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Bananas (each)",
+      "price": 0.23,
+      "margin_pct": 0.18,
+      "destination_score": 0.4,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Avocados Bag of 4",
+      "price": 4.99,
+      "margin_pct": 0.2,
+      "destination_score": 0.62,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Hass Avocado (each)",
+      "price": 1.79,
+      "margin_pct": 0.22,
+      "destination_score": 0.55,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Strawberries 1lb",
+      "price": 4.99,
+      "margin_pct": 0.22,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Blueberries Pint",
+      "price": 3.99,
+      "margin_pct": 0.22,
+      "destination_score": 0.5,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Raspberries 6oz",
+      "price": 3.99,
+      "margin_pct": 0.22,
+      "destination_score": 0.45,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Baby Spinach 6oz",
+      "price": 2.49,
+      "margin_pct": 0.28,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Spring Mix 5oz",
+      "price": 2.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.5,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Kale Bag",
+      "price": 2.49,
+      "margin_pct": 0.28,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Brussels Sprouts Stalk",
+      "price": 3.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Carrots 2lb",
+      "price": 1.49,
+      "margin_pct": 0.3,
+      "destination_score": 0.35,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Persian Cucumbers 6-pack",
+      "price": 3.49,
+      "margin_pct": 0.3,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Heirloom Tomatoes Pint",
+      "price": 3.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.5,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Bell Peppers 3-pack",
+      "price": 3.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Sweet Potatoes (each)",
+      "price": 1.29,
+      "margin_pct": 0.28,
+      "destination_score": 0.35,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Yellow Onions 3lb",
+      "price": 1.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.3,
+      "impulse_score": 0.1
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Garlic 3-pack",
+      "price": 1.49,
+      "margin_pct": 0.32,
+      "destination_score": 0.35,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Lemons Bag",
+      "price": 2.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.4,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Limes Bag",
+      "price": 2.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.4,
+      "impulse_score": 0.15
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Hass Avocado Halves Frozen",
+      "price": 4.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.45,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Pre-Cut Pineapple Bowl",
+      "price": 5.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.55,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Mini Sweet Peppers 1lb",
+      "price": 3.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.42,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Cara Cara Oranges Bag",
+      "price": 4.99,
+      "margin_pct": 0.26,
+      "destination_score": 0.5,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Honeycrisp Apples 2lb",
+      "price": 4.99,
+      "margin_pct": 0.26,
+      "destination_score": 0.5,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Organic Gala Apples Bag",
+      "price": 4.49,
+      "margin_pct": 0.26,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Cremini Mushrooms 8oz",
+      "price": 2.49,
+      "margin_pct": 0.3,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Asparagus 1lb",
+      "price": 3.99,
+      "margin_pct": 0.28,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Cauliflower Head",
+      "price": 3.49,
+      "margin_pct": 0.3,
+      "destination_score": 0.42,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Broccoli Florets Bag",
+      "price": 2.49,
+      "margin_pct": 0.3,
+      "destination_score": 0.4,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "PRODUCE",
+      "name": "Mango (each)",
+      "price": 1.49,
+      "margin_pct": 0.28,
+      "destination_score": 0.45,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BAKERY",
+      "name": "Sourdough Round Loaf",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.62,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BAKERY",
+      "name": "Whole Wheat Sliced Bread",
+      "price": 2.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BAKERY",
+      "name": "Country Brioche Loaf",
+      "price": 3.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "BAKERY",
+      "name": "Multigrain Sliced Bread",
+      "price": 3.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BAKERY",
+      "name": "English Muffins 6-pack",
+      "price": 2.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.4,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BAKERY",
+      "name": "Ciabatta Rolls 4-pack",
+      "price": 2.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BAKERY",
+      "name": "French Baguette",
+      "price": 1.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "BAKERY",
+      "name": "Sliced Sourdough",
+      "price": 3.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BAKERY",
+      "name": "Hawaiian Sweet Rolls 12-pack",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "BAKERY",
+      "name": "Pretzel Buns 4-pack",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.45,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "BAKERY",
+      "name": "Chocolate Chip Brioche Twist",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.62,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Cinnamon Raisin Bread",
+      "price": 3.49,
+      "margin_pct": 0.42,
+      "destination_score": 0.45,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "BAKERY",
+      "name": "Banana Bread Loaf",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.62,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Pumpkin Loaf (seasonal)",
+      "price": 4.99,
+      "margin_pct": 0.48,
+      "destination_score": 0.78,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BAKERY",
+      "name": "Lemon Loaf",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Blueberry Muffins 4-pack",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.5,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Croissants 4-pack",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.62,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Almond Croissants Frozen",
+      "price": 4.99,
+      "margin_pct": 0.48,
+      "destination_score": 0.85,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Cinnamon Rolls 4-pack",
+      "price": 4.49,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Apple Hand Pies",
+      "price": 3.99,
+      "margin_pct": 0.48,
+      "destination_score": 0.55,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BAKERY",
+      "name": "Pumpkin Pie Spice Mini Cookies (seasonal)",
+      "price": 3.99,
+      "margin_pct": 0.5,
+      "destination_score": 0.65,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BAKERY",
+      "name": "Belgian Chocolate Pudding",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "New York Style Cheesecake",
+      "price": 6.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "BAKERY",
+      "name": "Pumpkin Bagels (seasonal)",
+      "price": 2.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.72,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "BAKERY",
+      "name": "Cornbread Mix",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.4,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "BAKERY",
+      "name": "Pizza Dough Whole Wheat",
+      "price": 1.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BAKERY",
+      "name": "Tortillas Flour Burrito Size",
+      "price": 2.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.45,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BAKERY",
+      "name": "Corn Tortillas 30-pack",
+      "price": 2.49,
+      "margin_pct": 0.38,
+      "destination_score": 0.45,
+      "impulse_score": 0.2
+    },
+    {
+      "category": "BAKERY",
+      "name": "Pita Bread",
+      "price": 2.49,
+      "margin_pct": 0.4,
+      "destination_score": 0.4,
+      "impulse_score": 0.25
+    },
+    {
+      "category": "BAKERY",
+      "name": "Naan Bread Garlic",
+      "price": 2.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Charles Shaw Cabernet Sauvignon",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.92,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Charles Shaw Chardonnay",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.85,
+      "impulse_score": 0.62
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Charles Shaw Pinot Grigio",
+      "price": 3.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.78,
+      "impulse_score": 0.6
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Trader Joe's Reserve Cabernet",
+      "price": 12.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.55,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Espiral Vinho Verde",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.62,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Coastal Pinot Noir",
+      "price": 6.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.5,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Coastal Sauvignon Blanc",
+      "price": 6.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.5,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "La Granja Tempranillo",
+      "price": 4.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.55,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Prosecco Brut",
+      "price": 7.99,
+      "margin_pct": 0.36,
+      "destination_score": 0.65,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Joe's Premium IPA 6-pack",
+      "price": 8.99,
+      "margin_pct": 0.32,
+      "destination_score": 0.5,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Mango Hard Seltzer 8-pack",
+      "price": 11.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.55,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Belgian Style White Ale 4-pack",
+      "price": 9.99,
+      "margin_pct": 0.3,
+      "destination_score": 0.45,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Unexpected Cheddar",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.95,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "English Toffee Cheddar",
+      "price": 5.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Triple Cream Brie",
+      "price": 6.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.78,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Manchego Wedge",
+      "price": 7.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.65,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Aged Gouda",
+      "price": 6.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.62,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Goat Cheese Log",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Brie & Cranberry Bites (seasonal)",
+      "price": 5.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.78,
+      "impulse_score": 0.65
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Boursin Style Garlic & Herb",
+      "price": 4.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.65,
+      "impulse_score": 0.5
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Parmigiano Reggiano Wedge",
+      "price": 9.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.65,
+      "impulse_score": 0.3
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Cypress Grove Humboldt Fog",
+      "price": 9.99,
+      "margin_pct": 0.38,
+      "destination_score": 0.62,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Drunken Goat Cheese",
+      "price": 6.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.65,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Smoked Mozzarella",
+      "price": 4.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.5,
+      "impulse_score": 0.4
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Burrata Ball",
+      "price": 5.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.72,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Mini Brie Bites",
+      "price": 4.99,
+      "margin_pct": 0.45,
+      "destination_score": 0.55,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Cheese & Charcuterie Sampler",
+      "price": 9.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.72,
+      "impulse_score": 0.55
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Truffle Salami",
+      "price": 5.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.62,
+      "impulse_score": 0.45
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Prosciutto di Parma",
+      "price": 5.99,
+      "margin_pct": 0.4,
+      "destination_score": 0.55,
+      "impulse_score": 0.35
+    },
+    {
+      "category": "WINE_CHEESE",
+      "name": "Hummus Mediterranean Tray",
+      "price": 4.99,
+      "margin_pct": 0.42,
+      "destination_score": 0.55,
+      "impulse_score": 0.4
+    }
+  ]
+}
