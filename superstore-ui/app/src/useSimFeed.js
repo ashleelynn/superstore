@@ -1,60 +1,117 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-// Polls the live-sim bridge at /api/sim_state.
+// Plays back a precomputed replay from /sim_frames.json (built by
+// `python3 -m genagents.precompute_static`). No backend required — the
+// JSON ships with the UI in app/public/.
 //
-// Backend payload (see superstore-ui/sim_bridge.py):
-//   {
-//     "t": <sim minutes>,
-//     "agents": [{"id": 12, "x": 47.3, "y": 22.1, "color": "#27ae60"}, ...]
-//   }
+// Phases surfaced to the UI:
+//   loading → fetching plans (brief, with synthetic ramp)
+//   playing → walking through frames
+//   done    → playback finished; frame == totalFrames
 //
-// We adapt each agent into the shape FloorSVG/agentPosOf expects in App.jsx:
-// a 2-point `path` so any time `t` resolves to the same (x, y).
-//
-// Pass `intervalMs = null` to disable polling (e.g. when not on the sim screen).
-export function useSimFeed(intervalMs = 250) {
+// Pass `intervalMs = null` to pause playback.
+const LOAD_HOLD_MS = 1500;
+
+export function useSimFeed(intervalMs = 40) {
   const [state, setState] = useState({
-    agents: [], t: 0, frame: 0, totalFrames: 0, connected: false,
+    agents: [], t: 0, frame: 0, totalFrames: 0,
+    connected: false, loaded: false, done: false, loadProgress: 0,
   });
+  const dataRef = useRef(null);
+  const idxRef = useRef(0);
+  const fetchStartRef = useRef(0);
 
   useEffect(() => {
-    if (intervalMs == null) return;
     let cancelled = false;
-
-    const tick = async () => {
-      try {
-        const r = await fetch('/api/sim_state', { cache: 'no-store' });
-        if (!r.ok) throw new Error(`sim_state ${r.status}`);
-        const data = await r.json();
+    fetchStartRef.current = performance.now();
+    fetch('/sim_frames.json', { cache: 'force-cache' })
+      .then((r) => r.json())
+      .then((data) => {
         if (cancelled) return;
-        const agents = (data.agents || []).map((a) => ({
-          id: a.id,
-          path: [{ x: a.x, y: a.y }, { x: a.x, y: a.y }],
+        // Hold on the loading phase a beat so the "Loading shopper plans"
+        // step is visible even when the JSON is cached.
+        const elapsed = performance.now() - fetchStartRef.current;
+        const wait = Math.max(0, LOAD_HOLD_MS - elapsed);
+        setTimeout(() => {
+          if (cancelled) return;
+          dataRef.current = data;
+          idxRef.current = 0;
+          setState((s) => ({
+            ...s,
+            loaded: true,
+            connected: true,
+            totalFrames: data.total_frames,
+            openHour: data.open_hour,
+            closeHour: data.close_hour,
+            loadProgress: 1,
+          }));
+        }, wait);
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+
+  // Synthetic loading-phase progress ramp (0 → 1 over LOAD_HOLD_MS).
+  useEffect(() => {
+    if (state.loaded) return;
+    let raf;
+    const tick = () => {
+      const p = Math.min(0.95, (performance.now() - fetchStartRef.current) / LOAD_HOLD_MS);
+      setState((s) => (s.loaded ? s : { ...s, loadProgress: p }));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [state.loaded]);
+
+  // Frame playback.
+  useEffect(() => {
+    if (intervalMs == null) return;
+    const tick = () => {
+      const data = dataRef.current;
+      if (!data) return;
+      const i = idxRef.current;
+      if (i >= data.frames.length) {
+        setState((s) => (s.done ? s : {
+          ...s,
+          agents: [],
+          frame: data.total_frames,
+          t: data.total_frames,
+          done: true,
+        }));
+        return;
+      }
+      const fr = data.frames[i];
+      const meta = data.agents;
+      const agents = fr.a.map(([idx, x, y]) => {
+        const m = meta[idx] || {};
+        return {
+          id: m.id ?? idx,
+          path: [{ x, y }, { x, y }],
           speed: 1,
           phase: 0,
-          color: a.color || '#0A1410',
-          name: a.name,
-          archetype: a.archetype,
-        }));
-        setState({
-          agents,
-          t: data.t || 0,
-          frame: data.frame || 0,
-          totalFrames: data.total_frames || 0,
-          cycle: data.cycle || 0,
-          hour: data.hour ?? null,
-          openHour: data.open_hour ?? null,
-          closeHour: data.close_hour ?? null,
-          connected: true,
-        });
-      } catch {
-        if (!cancelled) setState((s) => ({ ...s, connected: false }));
-      }
+          color: m.color || '#0A1410',
+          name: m.name,
+          archetype: m.archetype,
+        };
+      });
+      setState((s) => ({
+        ...s,
+        agents,
+        t: fr.f,
+        frame: fr.f,
+        totalFrames: data.total_frames,
+        cycle: 0,
+        hour: fr.h,
+        openHour: data.open_hour,
+        closeHour: data.close_hour,
+        connected: true,
+        loaded: true,
+      }));
+      idxRef.current = i + 1;
     };
-
-    tick();
     const id = setInterval(tick, intervalMs);
-    return () => { cancelled = true; clearInterval(id); };
+    return () => clearInterval(id);
   }, [intervalMs]);
 
   return state;
