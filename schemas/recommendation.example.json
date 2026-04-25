@@ -1,0 +1,77 @@
+{
+  "layout_name": "recommendation",
+  "label": "RetailSim Recommendation",
+  "floor_plan": {
+    "width": 100,
+    "height": 50,
+    "cell_size_sqft": 2,
+    "cells": [
+      [4, 4, 4],
+      [4, 0, 4],
+      [4, 2, 4]
+    ]
+  },
+  "shelf_zones": [
+    {
+      "id": 1,
+      "category": "produce",
+      "cells": [[35, 70], [35, 71], [36, 70]],
+      "products": ["sku_001", "sku_002"]
+    },
+    {
+      "id": 2,
+      "category": "wine",
+      "cells": [[20, 15], [20, 16]],
+      "products": ["sku_010"]
+    }
+  ],
+  "products": [
+    {
+      "sku": "sku_001",
+      "name": "Organic Blueberries",
+      "category": "produce",
+      "price": 4.99,
+      "margin_pct": 0.32,
+      "demand_weight": 0.7,
+      "destination_score": 0.8,
+      "impulse_score": 0.2
+    },
+    {
+      "sku": "sku_010",
+      "name": "Two-Buck Chuck Cab",
+      "category": "wine",
+      "price": 3.99,
+      "margin_pct": 0.45,
+      "demand_weight": 0.6,
+      "destination_score": 0.7,
+      "impulse_score": 0.3
+    }
+  ],
+  "heatmaps": {
+    "traffic": [[0.0, 0.1], [0.4, 0.9]],
+    "dwell":   [[0.0, 0.2], [0.3, 0.8]],
+    "revenue": [[0.0, 0.0], [0.5, 0.7]]
+  },
+  "metrics": {
+    "revenue": 12450.75,
+    "avg_basket": 24.30,
+    "conversion": 0.78,
+    "avg_dwell_sec": 412.5,
+    "n_agents": 500
+  },
+  "sample_trajectories": [
+    {
+      "agent_id": 1,
+      "archetype": "stock_up",
+      "path": [[48, 92], [47, 92], [46, 90], [40, 80]],
+      "basket": ["sku_001", "sku_010"],
+      "spend": 8.98,
+      "dwell_sec": 480
+    }
+  ],
+  "archetype_mix": {
+    "quick_trip": 0.35,
+    "stock_up":   0.45,
+    "browser":    0.20
+  }
+}
