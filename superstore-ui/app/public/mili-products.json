@@ -1,0 +1,87 @@
+{
+  "products": [
+    { "name": "Organic Blueberries, 6oz", "brand": "Sunfield Farms", "cat": "produce", "price": 4.99, "margin": 32, "dest": 0.7, "imp": 0.3 },
+    { "name": "Bananas, bunch", "brand": "Tropico", "cat": "produce", "price": 0.59, "margin": 18, "dest": 0.9, "imp": 0.1 },
+    { "name": "Hass Avocado", "brand": "Verde Valley", "cat": "produce", "price": 1.29, "margin": 22, "dest": 0.7, "imp": 0.2 },
+    { "name": "Heirloom Tomatoes, 1lb", "brand": "Sunfield Farms", "cat": "produce", "price": 3.99, "margin": 30, "dest": 0.6, "imp": 0.3 },
+    { "name": "Baby Spinach, 5oz", "brand": "Greenleaf Co.", "cat": "produce", "price": 3.49, "margin": 28, "dest": 0.7, "imp": 0.2 },
+    { "name": "Honeycrisp Apples, 3lb", "brand": "Orchard Bay", "cat": "produce", "price": 6.99, "margin": 26, "dest": 0.8, "imp": 0.2 },
+
+    { "name": "Whole Milk, 1 gal", "brand": "Cloverline Dairy", "cat": "dairy", "price": 3.49, "margin": 12, "dest": 0.95, "imp": 0.05 },
+    { "name": "Oat Milk, 64oz", "brand": "Northwild", "cat": "dairy", "price": 4.99, "margin": 30, "dest": 0.6, "imp": 0.3 },
+    { "name": "Greek Yogurt, 32oz", "brand": "Aegis", "cat": "dairy", "price": 5.49, "margin": 28, "dest": 0.7, "imp": 0.2 },
+    { "name": "Aged Cheddar, 8oz", "brand": "Hollow Creek", "cat": "dairy", "price": 5.99, "margin": 38, "dest": 0.4, "imp": 0.4 },
+    { "name": "Salted Butter, 1lb", "brand": "Cloverline Dairy", "cat": "dairy", "price": 4.49, "margin": 22, "dest": 0.8, "imp": 0.2 },
+    { "name": "Sharp Brie, 7oz", "brand": "Hollow Creek", "cat": "dairy", "price": 7.99, "margin": 42, "dest": 0.3, "imp": 0.6 },
+
+    { "name": "Sourdough Boule", "brand": "Levain & Co.", "cat": "bakery", "price": 5.49, "margin": 48, "dest": 0.6, "imp": 0.5 },
+    { "name": "Chocolate Croissant", "brand": "Levain & Co.", "cat": "bakery", "price": 3.50, "margin": 52, "dest": 0.2, "imp": 0.8 },
+    { "name": "Multigrain Loaf", "brand": "Hearthstone", "cat": "bakery", "price": 4.99, "margin": 38, "dest": 0.6, "imp": 0.3 },
+    { "name": "Cinnamon Rolls, 4pk", "brand": "Hearthstone", "cat": "bakery", "price": 6.99, "margin": 44, "dest": 0.2, "imp": 0.8 },
+
+    { "name": "Wood-Fired Pizza, frozen", "brand": "Forno Reale", "cat": "frozen", "price": 7.99, "margin": 32, "dest": 0.5, "imp": 0.4 },
+    { "name": "Mixed Berries, frozen 12oz", "brand": "Polar Pantry", "cat": "frozen", "price": 4.49, "margin": 35, "dest": 0.4, "imp": 0.3 },
+    { "name": "Vanilla Bean Ice Cream", "brand": "Glacé House", "cat": "frozen", "price": 5.99, "margin": 40, "dest": 0.4, "imp": 0.6 },
+    { "name": "Chicken Dumplings, 24ct", "brand": "Wok Lane", "cat": "frozen", "price": 8.99, "margin": 36, "dest": 0.3, "imp": 0.6 },
+    { "name": "Veggie Spring Rolls, 10ct", "brand": "Wok Lane", "cat": "frozen", "price": 6.49, "margin": 34, "dest": 0.3, "imp": 0.5 },
+    { "name": "Frozen Edamame, 12oz", "brand": "Polar Pantry", "cat": "frozen", "price": 3.99, "margin": 30, "dest": 0.5, "imp": 0.3 },
+
+    { "name": "Cold Brew, 32oz", "brand": "Lowtide Coffee", "cat": "beverage", "price": 5.99, "margin": 44, "dest": 0.3, "imp": 0.7 },
+    { "name": "Sparkling Water, 8pk", "brand": "Mountjoy", "cat": "beverage", "price": 4.99, "margin": 24, "dest": 0.5, "imp": 0.5 },
+    { "name": "Kombucha, ginger 14oz", "brand": "Briarroot", "cat": "beverage", "price": 3.99, "margin": 46, "dest": 0.2, "imp": 0.8 },
+    { "name": "Cold-Pressed Juice, 12oz", "brand": "Bright & Co.", "cat": "beverage", "price": 6.99, "margin": 50, "dest": 0.2, "imp": 0.8 },
+    { "name": "Almond Milk, 32oz", "brand": "Northwild", "cat": "beverage", "price": 4.49, "margin": 28, "dest": 0.5, "imp": 0.4 },
+
+    { "name": "Pinot Noir, 750ml", "brand": "Halcyon Estate", "cat": "wine", "price": 14.99, "margin": 42, "dest": 0.6, "imp": 0.4 },
+    { "name": "Sauvignon Blanc, 750ml", "brand": "Crescent Hill", "cat": "wine", "price": 11.99, "margin": 38, "dest": 0.5, "imp": 0.5 },
+    { "name": "Brut Champagne, 750ml", "brand": "Maison Laure", "cat": "wine", "price": 32.99, "margin": 48, "dest": 0.3, "imp": 0.7 },
+    { "name": "IPA, 6pk cans", "brand": "Foundry Lane Brewing", "cat": "wine", "price": 12.99, "margin": 30, "dest": 0.5, "imp": 0.5 },
+
+    { "name": "Tortilla Chips, 12oz", "brand": "Mesa Verde", "cat": "snacks", "price": 3.99, "margin": 36, "dest": 0.3, "imp": 0.7 },
+    { "name": "Dark Chocolate, 70%", "brand": "Cocoa Republic", "cat": "snacks", "price": 3.99, "margin": 52, "dest": 0.1, "imp": 0.9 },
+    { "name": "Trail Mix, 12oz", "brand": "Wildwell", "cat": "snacks", "price": 6.49, "margin": 38, "dest": 0.3, "imp": 0.6 },
+    { "name": "Sourdough Pretzels", "brand": "Snackcraft", "cat": "snacks", "price": 4.49, "margin": 34, "dest": 0.2, "imp": 0.8 },
+    { "name": "Sea-Salt Popcorn", "brand": "Pop Theory", "cat": "snacks", "price": 3.99, "margin": 40, "dest": 0.2, "imp": 0.8 },
+
+    { "name": "Pasta Sauce, marinara 24oz", "brand": "Casa Olmo", "cat": "canned", "price": 4.49, "margin": 30, "dest": 0.6, "imp": 0.2 },
+    { "name": "Black Beans, 15oz", "brand": "Mesa Verde", "cat": "canned", "price": 1.49, "margin": 22, "dest": 0.7, "imp": 0.1 },
+    { "name": "Chickpeas, 15oz", "brand": "Casa Olmo", "cat": "canned", "price": 1.49, "margin": 22, "dest": 0.7, "imp": 0.1 },
+    { "name": "Extra-Virgin Olive Oil, 500ml", "brand": "Olivegrove", "cat": "canned", "price": 12.99, "margin": 38, "dest": 0.6, "imp": 0.2 },
+    { "name": "Coconut Milk, 14oz", "brand": "Wok Lane", "cat": "canned", "price": 2.99, "margin": 28, "dest": 0.5, "imp": 0.2 },
+
+    { "name": "All-Purpose Flour, 5lb", "brand": "Hearthstone", "cat": "baking", "price": 4.99, "margin": 24, "dest": 0.7, "imp": 0.1 },
+    { "name": "Cane Sugar, 4lb", "brand": "Hearthstone", "cat": "baking", "price": 3.99, "margin": 18, "dest": 0.7, "imp": 0.1 },
+    { "name": "Madagascar Vanilla Extract", "brand": "Levain & Co.", "cat": "baking", "price": 9.99, "margin": 44, "dest": 0.5, "imp": 0.3 },
+    { "name": "Dark Cocoa Powder", "brand": "Cocoa Republic", "cat": "baking", "price": 6.99, "margin": 40, "dest": 0.4, "imp": 0.4 },
+
+    { "name": "Bamboo Paper Towels, 6pk", "brand": "Plain Co.", "cat": "paper", "price": 11.99, "margin": 24, "dest": 0.85, "imp": 0.05 },
+    { "name": "Plant Dish Soap, 16oz", "brand": "Plain Co.", "cat": "paper", "price": 4.49, "margin": 28, "dest": 0.8, "imp": 0.1 },
+    { "name": "Laundry Sheets, 60ct", "brand": "Tidewell", "cat": "paper", "price": 14.99, "margin": 38, "dest": 0.6, "imp": 0.2 },
+    { "name": "Recycled Toilet Paper, 12pk", "brand": "Plain Co.", "cat": "paper", "price": 13.99, "margin": 22, "dest": 0.9, "imp": 0.05 },
+
+    { "name": "Whitening Toothpaste", "brand": "Brightside", "cat": "pharmacy", "price": 4.99, "margin": 32, "dest": 0.85, "imp": 0.05 },
+    { "name": "Vitamin C, 60ct", "brand": "Wellfound", "cat": "pharmacy", "price": 8.99, "margin": 42, "dest": 0.6, "imp": 0.2 },
+    { "name": "Magnesium Glycinate", "brand": "Wellfound", "cat": "pharmacy", "price": 16.99, "margin": 48, "dest": 0.5, "imp": 0.3 },
+    { "name": "SPF 50 Sunscreen", "brand": "Brightside", "cat": "pharmacy", "price": 12.99, "margin": 38, "dest": 0.5, "imp": 0.4 },
+
+    { "name": "Caesar Salad Kit", "brand": "Greenleaf Co.", "cat": "salad", "price": 5.99, "margin": 36, "dest": 0.4, "imp": 0.6 },
+    { "name": "Harvest Grain Bowl", "brand": "Greenleaf Co.", "cat": "salad", "price": 7.99, "margin": 42, "dest": 0.3, "imp": 0.7 },
+
+    { "name": "Rotisserie Chicken", "brand": "House Kitchen", "cat": "deli", "price": 8.99, "margin": 30, "dest": 0.7, "imp": 0.4 },
+    { "name": "Classic Hummus, 10oz", "brand": "Levantine", "cat": "deli", "price": 4.99, "margin": 38, "dest": 0.5, "imp": 0.5 },
+    { "name": "Roasted Turkey, 1/2 lb", "brand": "House Kitchen", "cat": "deli", "price": 9.99, "margin": 36, "dest": 0.6, "imp": 0.4 },
+    { "name": "Fresh Mozzarella, 8oz", "brand": "Hollow Creek", "cat": "deli", "price": 6.49, "margin": 40, "dest": 0.4, "imp": 0.5 },
+
+    { "name": "Sirloin Steak, 12oz", "brand": "Pasture Lane", "cat": "meat", "price": 14.99, "margin": 28, "dest": 0.6, "imp": 0.3 },
+    { "name": "Wild Salmon Fillet", "brand": "Cape & Coast", "cat": "meat", "price": 16.99, "margin": 32, "dest": 0.5, "imp": 0.4 },
+    { "name": "Ground Beef, 1lb", "brand": "Pasture Lane", "cat": "meat", "price": 7.99, "margin": 24, "dest": 0.8, "imp": 0.2 },
+    { "name": "Free-Range Chicken Breast", "brand": "Pasture Lane", "cat": "meat", "price": 9.99, "margin": 28, "dest": 0.7, "imp": 0.2 },
+
+    { "name": "Spring Tulip Bouquet", "brand": "Wildbloom", "cat": "floral", "price": 12.99, "margin": 52, "dest": 0.1, "imp": 0.9 },
+    { "name": "Eucalyptus Bunch", "brand": "Wildbloom", "cat": "floral", "price": 6.99, "margin": 56, "dest": 0.1, "imp": 0.9 },
+
+    { "name": "Cucumber Face Mist", "brand": "Brightside", "cat": "toiletries", "price": 11.99, "margin": 48, "dest": 0.3, "imp": 0.7 },
+    { "name": "Lavender Body Wash", "brand": "Plain Co.", "cat": "toiletries", "price": 8.99, "margin": 38, "dest": 0.5, "imp": 0.4 },
+    { "name": "Charcoal Deodorant", "brand": "Brightside", "cat": "toiletries", "price": 9.99, "margin": 42, "dest": 0.6, "imp": 0.3 }
+  ]
+}
