@@ -1,0 +1,38 @@
+{
+  "archetype_mix": {
+    "quick_trip": 0.3,
+    "stock_up": 0.55,
+    "browser": 0.15
+  },
+  "archetype_overrides": {
+    "quick_trip": {
+      "budget_mean": 22.5,
+      "basket_size_mean": 6,
+      "time_pressure": "high"
+    },
+    "stock_up": {
+      "budget_mean": 85.0,
+      "basket_size_mean": 22,
+      "brand_loyalty": 0.82
+    },
+    "browser": {
+      "budget_mean": 45.0,
+      "basket_size_mean": 11,
+      "promotion_sensitivity": 0.65
+    }
+  },
+  "category_affinities": {
+    "prepared_foods": 0.88,
+    "frozen": 0.82,
+    "produce": 0.75,
+    "snacks": 0.8,
+    "wine": 0.7,
+    "dairy": 0.72,
+    "pantry_staples": 0.78,
+    "beverages": 0.65,
+    "bakery": 0.6,
+    "meat_seafood": 0.5,
+    "floral": 0.25,
+    "household": 0.35
+  }
+}

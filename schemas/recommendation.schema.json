@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RetailSim Layout Result",
+  "description": "Output of the simulation pipeline for one layout (baseline or recommendation). Frontend reads these statically.",
+  "type": "object",
+  "required": ["layout_name", "floor_plan", "shelf_zones", "products", "heatmaps", "metrics", "sample_trajectories"],
+  "properties": {
+    "layout_name": {
+      "type": "string",
+      "enum": ["baseline", "recommendation"]
+    },
+    "label": {
+      "type": "string",
+      "description": "Human-readable label shown in the viewer, e.g. 'Actual Trader Joe's Layout — Reconstructed'"
+    },
+    "floor_plan": {
+      "type": "object",
+      "required": ["width", "height", "cells"],
+      "properties": {
+        "width": { "type": "integer", "const": 100 },
+        "height": { "type": "integer", "const": 50 },
+        "cell_size_sqft": { "type": "number", "const": 2 },
+        "cells": {
+          "type": "array",
+          "description": "2D array [height][width]. Values: 0=WALKABLE, 1=SHELF, 2=ENTRANCE, 3=CHECKOUT, 4=BLOCKED",
+          "items": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0, "maximum": 4 }
+          }
+        }
+      }
+    },
+    "shelf_zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "cells", "products"],
+        "properties": {
+          "id": { "type": "integer" },
+          "category": { "type": "string", "description": "e.g. 'produce', 'frozen', 'wine'" },
+          "cells": {
+            "type": "array",
+            "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+            "description": "List of [y, x] cells belonging to this zone"
+          },
+          "products": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of product SKUs assigned to this zone"
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sku", "name", "category", "price", "margin_pct"],
+        "properties": {
+          "sku": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "price": { "type": "number" },
+          "margin_pct": { "type": "number" },
+          "demand_weight": { "type": "number" },
+          "destination_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "impulse_score": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "heatmaps": {
+      "type": "object",
+      "required": ["traffic", "dwell", "revenue"],
+      "description": "Each is a 2D array [height][width] of floats. Normalize on the frontend.",
+      "properties": {
+        "traffic": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+        "dwell":   { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+        "revenue": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["revenue", "avg_basket", "conversion", "avg_dwell_sec"],
+      "properties": {
+        "revenue":       { "type": "number", "description": "Total revenue across all agents in the run" },
+        "avg_basket":    { "type": "number", "description": "Mean basket value in dollars" },
+        "conversion":    { "type": "number", "minimum": 0, "maximum": 1, "description": "Fraction of agents who bought >=1 item" },
+        "avg_dwell_sec": { "type": "number", "description": "Mean time-in-store in seconds" },
+        "n_agents":      { "type": "integer" }
+      }
+    },
+    "sample_trajectories": {
+      "type": "array",
+      "description": "A handful of agent traces for the 'Trace One Agent' viewer feature. Keep small (5-10).",
+      "items": {
+        "type": "object",
+        "required": ["agent_id", "archetype", "path", "basket", "spend"],
+        "properties": {
+          "agent_id":  { "type": "integer" },
+          "archetype": { "type": "string", "enum": ["quick_trip", "stock_up", "browser"] },
+          "path":      {
+            "type": "array",
+            "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+            "description": "Ordered list of [y, x] cells visited"
+          },
+          "basket": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of product SKUs purchased"
+          },
+          "spend":      { "type": "number" },
+          "dwell_sec":  { "type": "number" }
+        }
+      }
+    },
+    "archetype_mix": {
+      "type": "object",
+      "description": "Mirror of what the profile parser produced; helpful for the viewer/debug.",
+      "properties": {
+        "quick_trip": { "type": "number" },
+        "stock_up":   { "type": "number" },
+        "browser":    { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,4 +1,14 @@
 .claude/
 __pycache__/
 *.pyc
+.venv/
+venv/
+.env
 .DS_Store
+node_modules/
+dist/
+build/
+.vercel/
+*.ipynb_checkpoints/
+*.png
+!schemas/*.png

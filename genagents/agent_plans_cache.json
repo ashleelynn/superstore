@@ -1,0 +1,3218 @@
+[
+  {
+    "agent_id": "a00",
+    "persona": "Marcus, 34, lives in Gramercy Park with his partner and their rescue greyhound. Works as a UX designer at a startup. Follows a mostly Mediterranean diet, loves cooking elaborate weekend meals. Stopping in after work on a Tuesday to grab ingredients for a dinner party this Friday.",
+    "trip_intent": "stock up for a Friday dinner party",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "kalamata olives",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "manchego cheese",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "sourdough boule",
+        "zone": "Z21_BAKERY",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fresh rosemary",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "cherry tomatoes",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "hummus",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "sparkling water 6-pack",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "red wine blend",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "pita chips",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "frozen spanakopita",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "tahini",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 9,
+      "cheese": 8,
+      "snacks": 6,
+      "bakery": 7,
+      "produce": 7,
+      "flowers": 5,
+      "prepared_foods": 4
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a01",
+    "persona": "Priya, 28, a graduate student in environmental science living in the East Village with two roommates. Vegan, budget-conscious, shops mostly at TJ's for the value. Doing her weekly Sunday stock-up on a quick run between studying sessions.",
+    "trip_intent": "weekly vegan grocery stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "brown rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "canned black beans",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "frozen vegetable stir fry",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "oat milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "bananas",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "spinach",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "peanut butter",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "whole wheat bread",
+        "zone": "Z21_BAKERY",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "nutritional yeast",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 6,
+        "substitutable": false
+      },
+      {
+        "item": "trail mix",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "cold brew coffee",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 7,
+      "produce": 8,
+      "beverage": 6,
+      "frozen": 6,
+      "dairy": 4,
+      "bakery": 5
+    },
+    "budget_minutes": 30,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a02",
+    "persona": "Derek, 52, a real estate broker living alone in a Murray Hill high-rise. Eats out most nights but stocks his kitchen for lazy weekends. Not particularly diet-conscious. Popped in during lunch hour to grab a few things he noticed he was out of.",
+    "trip_intent": "quick top-up on household staples",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "orange juice",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "eggs",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "coffee pods",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "paper towels",
+        "zone": "Z08_AISLE_E_HOUSEHOLD_PAPER",
+        "priority": 8,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 5,
+      "beverage": 7,
+      "wine": 6,
+      "prepared_foods": 6,
+      "dairy": 4
+    },
+    "budget_minutes": 10,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a03",
+    "persona": "Sofia, 22, a recent NYU grad working as a social media coordinator in Flatiron. Lives in a shared apartment in Williamsburg. Gluten-free due to celiac disease. Browsing after her evening commute, not on a strict list\u2014looking for new TJ's products she's seen on Instagram.",
+    "trip_intent": "browse for new gluten-free finds",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "gluten-free crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "coconut aminos",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "sparkling lemonade",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 4,
+        "substitutable": true
+      },
+      {
+        "item": "frozen cauliflower gnocchi",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "fresh flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 4,
+        "substitutable": true
+      },
+      {
+        "item": "dark chocolate bar",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 8,
+      "flowers": 7,
+      "frozen": 7,
+      "beverage": 6,
+      "bakery": 5,
+      "prepared_foods": 6
+    },
+    "budget_minutes": 22,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a04",
+    "persona": "James, 41, a stay-at-home dad in Chelsea with three kids ages 5, 8, and 11. His partner works in finance. Doing the family's weekly grocery stock-up on a weekday morning after school drop-off. Kids are picky eaters\u2014lots of mac and cheese and fruit.",
+    "trip_intent": "family weekly grocery run",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "mac and cheese cups",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "apple juice boxes",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "apples",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "strawberries",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "frozen chicken nuggets",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "whole milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "butter",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "cheddar slices",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "granola bars",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "sandwich bread",
+        "zone": "Z21_BAKERY",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "toilet paper",
+        "zone": "Z08_AISLE_E_HOUSEHOLD_PAPER",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "frozen waffles",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 7,
+      "frozen": 6,
+      "dairy": 5,
+      "produce": 6,
+      "bakery": 5,
+      "flowers": 3
+    },
+    "budget_minutes": 40,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a05",
+    "persona": "Nadia, 37, a yoga instructor and wellness blogger living in the West Village. Pescatarian, obsessed with superfoods and adaptogens. She treats TJ's as part of her self-care ritual and browses unhurriedly mid-morning after teaching a class.",
+    "trip_intent": "wellness-focused browsing and pantry refresh",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "matcha powder",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "canned wild salmon",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "frozen acai packets",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "fresh ginger",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "coconut milk",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "lavender oat body lotion",
+        "zone": "Z08_AISLE_E_HOUSEHOLD_PAPER",
+        "priority": 4,
+        "substitutable": true
+      },
+      {
+        "item": "seasonal flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 8,
+      "flowers": 9,
+      "frozen": 6,
+      "snacks": 5,
+      "beverage": 7,
+      "dairy": 4,
+      "prepared_foods": 6
+    },
+    "budget_minutes": 25,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a06",
+    "persona": "Terrence, 60, a retired jazz musician who now teaches music at the New School. Lives in Harlem but was passing through Union Square after a doctor's appointment. Shopping for a quiet dinner for one\u2014loves soul food but is watching his sodium intake per doctor's orders.",
+    "trip_intent": "light dinner ingredients, low-sodium focus",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "low-sodium canned tomatoes",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "fresh kale",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "sweet potatoes",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "sparkling water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 7,
+      "snacks": 4,
+      "beverage": 6,
+      "prepared_foods": 5,
+      "wine": 5
+    },
+    "budget_minutes": 12,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a07",
+    "persona": "Rachel, 45, a magazine editor living in the Upper West Side. She commutes through Union Square and stops by TJ's once a week for specialty items she can't find at her neighborhood store. Passionate about cheese and wine; follows no specific diet.",
+    "trip_intent": "weekly specialty cheese and wine run",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "aged gouda",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "brie wedge",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "sauvignon blanc",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "cabernet sauvignon",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "water crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fig jam",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "mixed nuts",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "fresh grapes",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "sparkling water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 10,
+      "cheese": 10,
+      "snacks": 7,
+      "produce": 6,
+      "flowers": 6,
+      "bakery": 5
+    },
+    "budget_minutes": 30,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a08",
+    "persona": "Kevin, 25, a delivery app software engineer renting in the Bowery. Rarely cooks; mostly buys frozen meals and snacks. Stopped in quickly after work to restock his freezer for the week.",
+    "trip_intent": "restock freezer with easy meals",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "frozen burrito",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "frozen tikka masala",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "frozen orange chicken",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "protein chips",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "sports drink",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "frozen": 9,
+      "snacks": 8,
+      "beverage": 6,
+      "prepared_foods": 7,
+      "dairy": 3
+    },
+    "budget_minutes": 12,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a09",
+    "persona": "Linda, 63, a retired high school principal living alone in Stuyvesant Town after her kids moved out. She cooks traditional Jewish recipes on Fridays and buys her week's produce and dairy at TJ's every Thursday. Watches her cholesterol; uses olive oil instead of butter.",
+    "trip_intent": "Thursday pre-Shabbat grocery stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "challah bread",
+        "zone": "Z21_BAKERY",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "low-fat Greek yogurt",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "carrots",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "celery",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "yellow onions",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "frozen chicken broth",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "olive oil",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "lemon",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "canned chickpeas",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "instant coffee",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "fresh flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 8,
+      "bakery": 9,
+      "dairy": 6,
+      "flowers": 8,
+      "snacks": 4,
+      "prepared_foods": 5
+    },
+    "budget_minutes": 38,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a10",
+    "persona": "Antoine, 30, a personal trainer who lives in Kips Bay. High-protein diet, meal preps on Sundays. Came specifically for his weekly protein and produce haul\u2014very systematic about his grocery shopping.",
+    "trip_intent": "weekly meal prep stock-up for high-protein diet",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "nonfat Greek yogurt",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "cottage cheese",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "eggs",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "canned tuna",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "frozen edamame",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "broccoli",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "sweet potatoes",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "protein bars",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "cold brew coffee",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "almond butter",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "quinoa",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": false
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 7,
+      "dairy": 8,
+      "produce": 8,
+      "beverage": 6,
+      "frozen": 5,
+      "prepared_foods": 4
+    },
+    "budget_minutes": 32,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a11",
+    "persona": "Mei-Ling, 48, a Taiwanese-American acupuncturist practicing in Midtown and living in Flushing. She was near Union Square for a conference and stopped to pick up a few Western pantry items she prefers from TJ's. Mostly cooks Chinese at home but appreciates TJ's dairy and snacks.",
+    "trip_intent": "grab a few Western pantry items while near Union Square",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "European style butter",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "Parmesan reggiano",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "everything bagel seasoning",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "dark chocolate almonds",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 7,
+      "cheese": 6,
+      "dairy": 5,
+      "prepared_foods": 4,
+      "flowers": 5
+    },
+    "budget_minutes": 11,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a12",
+    "persona": "Brendan, 19, a freshman at The New School living in the dorms near Union Square. Subsists mostly on dining hall food but buys snacks and energy drinks at TJ's when he's low. Came in after class with $25 in his pocket.",
+    "trip_intent": "snack and drink run on a tight budget",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "tortilla chips",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "salsa",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "energy drink",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "string cheese",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 10,
+      "beverage": 8,
+      "frozen": 6,
+      "dairy": 4,
+      "prepared_foods": 5
+    },
+    "budget_minutes": 9,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a13",
+    "persona": "Vivienne, 55, a French expat working as a UN diplomat, lives in a luxury co-op on Park Avenue South. She shops at TJ's specifically for wine and cheese\u2014finds the quality comparable to European standards at a fraction of the price. She shops leisurely on Saturday afternoons.",
+    "trip_intent": "curated wine and cheese selection for weekend entertaining",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "pinot noir",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "champagne",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "triple cream brie",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "comt\u00e9 cheese",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "cornichons",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "French butter cookies",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "fresh tulips",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 10,
+      "cheese": 10,
+      "flowers": 9,
+      "snacks": 6,
+      "bakery": 7,
+      "produce": 5
+    },
+    "budget_minutes": 28,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a14",
+    "persona": "Darnell, 33, a graphic novelist who works from home in Bed-Stuy. Takes the L to Union Square for weekend excursions. Curious cook who likes trying international foods\u2014follows no specific diet. Wandering the aisles looking for inspiration for a new dish.",
+    "trip_intent": "browse international foods for cooking inspiration",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "miso paste",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "harissa sauce",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "naan bread",
+        "zone": "Z21_BAKERY",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "frozen samosas",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "jasmine rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "lemongrass paste",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "mango",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 7,
+      "prepared_foods": 8,
+      "frozen": 7,
+      "produce": 6,
+      "beverage": 5,
+      "wine": 5
+    },
+    "budget_minutes": 24,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a15",
+    "persona": "Carmen, 40, a Puerto Rican nurse working at Beth Israel Medical Center in Gramercy. Single mom of one teenage son. Shops at TJ's for affordable Latin-flavored staples and quick weeknight dinner solutions. Doing her mid-week stock-up after a long night shift.",
+    "trip_intent": "mid-week stock-up for quick family dinners",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "black beans",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "long grain white rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "frozen plantains",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "sofrito sauce",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "fresh cilantro",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "avocados",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "shredded Mexican cheese",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "corn tortillas",
+        "zone": "Z21_BAKERY",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "lime juice",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "sparkling water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 7,
+      "frozen": 6,
+      "snacks": 6,
+      "cheese": 5,
+      "prepared_foods": 6,
+      "beverage": 4
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a16",
+    "persona": "Ben, 38, a food writer and recipe developer living in Crown Heights. Shops TJ's for their unique seasonal items and writes a weekly Substack column comparing grocery store offerings. Meticulous list-maker who also picks up anything new and interesting.",
+    "trip_intent": "seasonal product research and pantry stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "seasonal squash",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "pumpkin butter",
+        "zone": "Z09_ENDCAP_WEST_A",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "frozen mac and cheese bites",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "smoked salmon",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "capers",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "artisan crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "seasonal endcap item",
+        "zone": "Z10_ENDCAP_WEST_B",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "sparkling ros\u00e9",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "fresh herb bundle",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 8,
+      "wine": 7,
+      "produce": 9,
+      "cheese": 7,
+      "bakery": 7,
+      "prepared_foods": 8
+    },
+    "budget_minutes": 40,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a17",
+    "persona": "Greta, 70, a retired Swedish-born art teacher living in the East Village for 40 years. Widowed. Cooks Scandinavian-inspired meals. Shops slowly and deliberately every Saturday morning, chatting with staff. Very loyal to specific products.",
+    "trip_intent": "weekly Saturday morning staples shopping",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "Swedish crisp bread",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "smoked salmon",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "dill cream cheese",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "pickled herring",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "fresh dill",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "oatmeal",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "lingonberry jam",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "fresh tulips",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "whole grain mustard",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "flowers": 10,
+      "dairy": 7,
+      "produce": 7,
+      "bakery": 6,
+      "snacks": 5,
+      "cheese": 6
+    },
+    "budget_minutes": 42,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a18",
+    "persona": "Jason, 27, a financial analyst living in Hoboken who commutes through Union Square and occasionally stops at TJ's on his way home. On a low-carb diet for six months and has been very strict about it. Stopping in quickly to grab a few specific keto-friendly items.",
+    "trip_intent": "keto-friendly quick grocery stop",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "sharp cheddar block",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "pepperoni slices",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "macadamia nuts",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "baby spinach",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "cheese": 8,
+      "snacks": 7,
+      "dairy": 6,
+      "produce": 6,
+      "wine": 5,
+      "beverage": 4
+    },
+    "budget_minutes": 10,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a19",
+    "persona": "Ananya, 31, a software product manager at a tech company in Flatiron. Indian-American, lives in Astoria, Queens. Cooks Indian food on weekends but busy weeknights call for TJ's shortcuts. Doing a weekly stock-up focused on easy weeknight meals and Indian pantry staples.",
+    "trip_intent": "weeknight dinner solutions and Indian pantry restock",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "frozen palak paneer",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "frozen naan",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "basmati rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "masala simmer sauce",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "plain Greek yogurt",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "fresh ginger",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "fresh garlic",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "mango lassi",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "canned lentils",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "chai tea bags",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 8,
+        "substitutable": false
+      }
+    ],
+    "impulse_affinities": {
+      "frozen": 7,
+      "produce": 7,
+      "snacks": 6,
+      "dairy": 6,
+      "beverage": 5,
+      "prepared_foods": 7
+    },
+    "budget_minutes": 33,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a20",
+    "persona": "Oliver, 23, a Brooklyn-based barista and aspiring musician. Very into coffee culture. Came specifically to try TJ's latest coffee offerings and pick up some snacks. Tight budget but passionate about quality coffee.",
+    "trip_intent": "coffee exploration and snack run",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "single origin coffee beans",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "cold brew concentrate",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "chocolate covered espresso beans",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "kettle corn",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "beverage": 9,
+      "snacks": 8,
+      "prepared_foods": 4,
+      "dairy": 4,
+      "frozen": 3
+    },
+    "budget_minutes": 12,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a21",
+    "persona": "Tanya, 46, a high school principal in the Bronx who lives in Riverdale. She commutes through Union Square once a week and does a mid-trip grocery stop. Family of four\u2014two teenage kids. Has one celiac child, one picky non-celiac child. Systematic shopper.",
+    "trip_intent": "family weekly stock-up with gluten-free needs",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "gluten-free pasta",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "gluten-free granola",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "oat milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "regular pasta",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "marinara sauce",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "frozen veggie burgers",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "shredded mozzarella",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "fresh broccoli",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "apples",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "juice boxes",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "paper towels",
+        "zone": "Z08_AISLE_E_HOUSEHOLD_PAPER",
+        "priority": 9,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 7,
+      "frozen": 6,
+      "dairy": 6,
+      "snacks": 5,
+      "bakery": 5,
+      "beverage": 4
+    },
+    "budget_minutes": 38,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a22",
+    "persona": "Hugo, 35, an Argentine-born architect living in Greenpoint, Brooklyn. Passionate home cook; makes traditional asado on weekends. Comes to TJ's for wines and specialty condiments he can't find near home. Browsing without a strict plan this afternoon.",
+    "trip_intent": "browse wines and condiments for weekend asado",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "malbec wine",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "chimichurri sauce",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "smoked paprika",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "garlic",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 7,
+        "substitutable": false
+      },
+      {
+        "item": "fresh parsley",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "provolone cheese",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 10,
+      "cheese": 7,
+      "produce": 6,
+      "snacks": 5,
+      "prepared_foods": 6,
+      "flowers": 3
+    },
+    "budget_minutes": 22,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a23",
+    "persona": "Mei, 29, a Chinese-American accountant living in Flushing who made a special trip to Union Square for a meeting. She's using the opportunity to stop at TJ's for items unavailable near her local Asian grocery. Focused on quick, specific purchases.",
+    "trip_intent": "specific Western items not found near home",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "everything bagel seasoning",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "truffle oil",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "frozen gyoza",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "dark chocolate bar",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 7,
+      "frozen": 5,
+      "prepared_foods": 5,
+      "cheese": 4,
+      "flowers": 4
+    },
+    "budget_minutes": 10,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a24",
+    "persona": "Robert, 67, a retired investment banker living in Gramercy Park with his wife. They entertain frequently. He does the grocery shopping while his wife runs errands. Comfortable with spending money\u2014seeks quality over savings. Doing a dinner party supply run.",
+    "trip_intent": "dinner party supply run for weekend guests",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "aged manchego",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "truffle cheese",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "champagne",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "bordeaux",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "fresh orchids",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "antipasto olives",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "water crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "prosciutto",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "fresh figs",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "artisan bread loaf",
+        "zone": "Z21_BAKERY",
+        "priority": 8,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 10,
+      "cheese": 10,
+      "flowers": 8,
+      "snacks": 6,
+      "produce": 6,
+      "bakery": 7
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a25",
+    "persona": "Zoe, 24, a dancer with a contemporary company rehearsing near Union Square. Vegetarian, calorie-conscious. Popping in quickly between rehearsal and an evening show to grab dinner and snacks to eat backstage.",
+    "trip_intent": "quick grab for pre-show dinner and snacks",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "veggie wrap",
+        "zone": "Z21_BAKERY",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "kombucha",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "banana",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "rice cakes",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 7,
+      "snacks": 8,
+      "beverage": 7,
+      "dairy": 4,
+      "flowers": 5,
+      "frozen": 3
+    },
+    "budget_minutes": 9,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a26",
+    "persona": "Sam, 50, a non-binary librarian at NYU's Bobst Library. Lives in the East Village. Omnivore with a strong interest in sustainable and ethical food sourcing. Does a comprehensive weekly stock-up on Saturdays, always with a detailed handwritten list.",
+    "trip_intent": "detailed weekly sustainable grocery stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "organic eggs",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "organic whole milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "organic baby carrots",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "organic spinach",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "free range chicken broth",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "canned organic tomatoes",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "whole grain sourdough",
+        "zone": "Z21_BAKERY",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "loose leaf green tea",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "natural dish soap",
+        "zone": "Z08_AISLE_E_HOUSEHOLD_PAPER",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "seasonal endcap item",
+        "zone": "Z11_ENDCAP_WEST_C",
+        "priority": 4,
+        "substitutable": true
+      },
+      {
+        "item": "dried lentils",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 9,
+      "dairy": 7,
+      "bakery": 8,
+      "snacks": 5,
+      "beverage": 6,
+      "flowers": 7
+    },
+    "budget_minutes": 40,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a27",
+    "persona": "Elena, 36, a Russian-born pastry chef who runs a small bakery in the West Village. She pops into TJ's for baking ingredients she can buy in bulk at good prices. Very specific about brands and qualities. Came in on her day off.",
+    "trip_intent": "baking ingredient stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "European butter",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "heavy cream",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "bittersweet chocolate chips",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "pure vanilla extract",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "almond flour",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "powdered sugar",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "mascarpone cheese",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "frozen puff pastry",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fresh lemons",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": false
+      }
+    ],
+    "impulse_affinities": {
+      "bakery": 9,
+      "dairy": 8,
+      "produce": 6,
+      "snacks": 5,
+      "cheese": 5,
+      "frozen": 4
+    },
+    "budget_minutes": 30,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a28",
+    "persona": "Marcus, 44, a high school gym teacher living in Sunset Park, Brooklyn. Filipino-American. Shops at TJ's occasionally when near Union Square. Buys snacks for himself and produce for the family. Has a wife and two elementary-age kids. Omnivore.",
+    "trip_intent": "snack and produce top-up for the family",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "plantain chips",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "popcorn",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "apples",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "oranges",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "frozen fried rice",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "soy sauce",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "jasmine rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "coconut water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 8,
+      "produce": 7,
+      "frozen": 7,
+      "beverage": 5,
+      "prepared_foods": 5,
+      "cheese": 3
+    },
+    "budget_minutes": 28,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a29",
+    "persona": "Chloe, 32, a Brooklyn-based illustrator who works freelance. Recently started dating someone who's a serious home cook; she's shopping for a dinner she's making to impress them. Nervous, following a printed recipe for the first time in months.",
+    "trip_intent": "dinner date ingredients for an impressive home-cooked meal",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "fresh pasta",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "fresh basil",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "cherry tomatoes",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "burrata cheese",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "pine nuts",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "garlic",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "olive oil",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "prosecco",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fresh roses",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "dark chocolate truffles",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 7,
+      "flowers": 9,
+      "cheese": 8,
+      "produce": 7,
+      "bakery": 6,
+      "snacks": 5
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a30",
+    "persona": "Wayne, 58, a Black entrepreneur running a catering business from his home in Harlem. Shops TJ's for quality appetizer and charcuterie board items for client tastings. Experienced and fast shopper with a clear agenda.",
+    "trip_intent": "charcuterie and appetizer supply for client tasting",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "prosciutto",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "salami",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "aged cheddar",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "smoked gouda",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "fig jam",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "honey",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "assorted crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "walnuts",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "fresh grapes",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "cornichons",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "cabernet sauvignon",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 8,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "cheese": 9,
+      "wine": 8,
+      "snacks": 8,
+      "produce": 6,
+      "prepared_foods": 7,
+      "flowers": 4
+    },
+    "budget_minutes": 30,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a31",
+    "persona": "Ingrid, 26, a Swedish exchange student doing a master's in urban planning at NYU. Lives near campus in Greenwich Village. Shops on a student budget, drawn to TJ's for their cheap and interesting products. Comes in midweek to browse.",
+    "trip_intent": "budget-friendly midweek browse and pantry fill",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "frozen meals variety",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "rye bread",
+        "zone": "Z21_BAKERY",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "herring in mustard",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "chocolate bar",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 4,
+        "substitutable": true
+      },
+      {
+        "item": "sparkling water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "seasonal flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 4,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 8,
+      "frozen": 7,
+      "beverage": 6,
+      "flowers": 7,
+      "bakery": 6,
+      "cheese": 5
+    },
+    "budget_minutes": 20,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a32",
+    "persona": "Dominique, 43, a Haitian-American schoolteacher living in Flatbush, Brooklyn. Cooks large Sunday meals for her extended family. Shops once a week, always stocking up heavily. Very organized\u2014shops with categorized lists on her phone.",
+    "trip_intent": "large Sunday family meal stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "dried kidney beans",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "jasmine rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "frozen plantains",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "scotch bonnet peppers",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "thyme",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "garlic",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "onions",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "tomato paste",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "coconut milk",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "evaporated milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "mango juice",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "paper napkins",
+        "zone": "Z08_AISLE_E_HOUSEHOLD_PAPER",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 8,
+      "frozen": 6,
+      "snacks": 5,
+      "beverage": 5,
+      "dairy": 4,
+      "prepared_foods": 6
+    },
+    "budget_minutes": 42,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a33",
+    "persona": "Peter, 75, a retired professor of literature living alone in Stuyvesant Town. Shops slowly and regularly at TJ's on weekday mornings when it's quietest. Follows doctor's advice to eat more vegetables. Has a sweet tooth despite himself.",
+    "trip_intent": "gentle weekday morning grocery shop",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "low-fat yogurt",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "orange juice",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "whole wheat bread",
+        "zone": "Z21_BAKERY",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "baby carrots",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "broccoli",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "frozen fish fillets",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "decaf coffee",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "chocolate croissant",
+        "zone": "Z21_BAKERY",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "butterscotch candies",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 4,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "bakery": 7,
+      "snacks": 6,
+      "produce": 7,
+      "dairy": 6,
+      "frozen": 5,
+      "flowers": 4
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a34",
+    "persona": "Aisha, 39, a Nigerian-American lawyer at a Midtown firm. Lives in Fort Greene, Brooklyn. Cooks West African dishes on weekends. Stopped at TJ's near Union Square after a long Tuesday court hearing looking to grab a few specific pantry items.",
+    "trip_intent": "grab specific West African pantry staples",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "cayenne pepper",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "canned tomatoes",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "palm oil",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "frozen okra",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "sparkling water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 6,
+      "frozen": 7,
+      "snacks": 5,
+      "wine": 5,
+      "dairy": 3,
+      "flowers": 4
+    },
+    "budget_minutes": 13,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a35",
+    "persona": "Tyler, 21, a junior at NYU majoring in film studies. Lives in a dorm in Greenwich Village. Totally broke, here to sample the sample station and maybe buy one treat. Has $10 in his pocket.",
+    "trip_intent": "sample station visit plus one small treat",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "sample station food",
+        "zone": "Z16_SAMPLE_STATION",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "chocolate covered pretzels",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 9,
+      "frozen": 5,
+      "bakery": 6,
+      "beverage": 6,
+      "prepared_foods": 7,
+      "cheese": 5
+    },
+    "budget_minutes": 18,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a36",
+    "persona": "Harriet, 54, a food allergist nurse practitioner living in Tudor City. She is severely lactose intolerant and manages multiple food allergies. Shops TJ's for their clear labeling and good dairy-free selection. Does a thorough weekly stock-up on Fridays.",
+    "trip_intent": "dairy-free weekly stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "oat milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "almond milk yogurt",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "frozen dairy-free mac and cheese",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "dairy-free butter",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "fresh blueberries",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "kale",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "gluten-free granola",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "dairy-free dark chocolate",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "sparkling water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "paper towels",
+        "zone": "Z08_AISLE_E_HOUSEHOLD_PAPER",
+        "priority": 8,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 8,
+      "dairy": 7,
+      "frozen": 6,
+      "snacks": 6,
+      "beverage": 5,
+      "bakery": 5
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a37",
+    "persona": "Luis, 42, a Dominican-American taxi driver living in Washington Heights. Parks near Union Square between shifts and runs in for a quick meal and drink. Only has about 15 minutes before his next fare. Eats on the go.",
+    "trip_intent": "quick grab-and-go meal for in-cab eating",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "frozen empanadas",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "sports drink",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "protein bar",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 8,
+      "beverage": 7,
+      "prepared_foods": 6,
+      "frozen": 7,
+      "dairy": 3
+    },
+    "budget_minutes": 8,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a38",
+    "persona": "Fiona, 35, a Scottish expat working as a marketing director. Lives in the West Village with her husband and toddler. Breastfeeding, so very mindful of what she eats. Shops TJ's weekly for organic produce and clean-label snacks for herself and the family.",
+    "trip_intent": "weekly organic and clean-label family stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "organic whole milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "organic butter",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "organic spinach",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "organic blueberries",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "organic bananas",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "organic oat cereal",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "organic almond butter",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "whole wheat crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "organic broth",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "herbal tea",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "spring tulips",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 9,
+      "dairy": 8,
+      "snacks": 7,
+      "flowers": 6,
+      "bakery": 6,
+      "beverage": 5
+    },
+    "budget_minutes": 38,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a39",
+    "persona": "Giovanni, 61, an Italian-born restaurant owner with a trattoria in the Meatpacking District. He lives in Murray Hill and passes TJ's en route to his early-morning market run. Uses TJ's for last-minute backup supplies\u2014mostly wine and pantry items. Very decisive.",
+    "trip_intent": "last-minute restaurant backup supplies",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "canned San Marzano tomatoes",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "Italian white wine",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "extra virgin olive oil",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "capers",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 9,
+      "cheese": 7,
+      "prepared_foods": 5,
+      "produce": 6,
+      "snacks": 3,
+      "flowers": 3
+    },
+    "budget_minutes": 10,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a40",
+    "persona": "Naomi, 27, a Black art curator working at a gallery in Chelsea. Lives in Crown Heights. Plant-based diet\u2014strictly vegan for ethical reasons. Adventurous palate; loves exploring new plant-based products. Came to TJ's for her weekly stock-up on a Sunday afternoon.",
+    "trip_intent": "vegan weekly stock-up with focus on new products",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "oat milk",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "cashew cream cheese",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "frozen vegan burgers",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "frozen cauliflower gnocchi",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "kale",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "avocados",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "nutritional yeast",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "tahini",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "kombucha",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "dark chocolate bark",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "fresh flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 9,
+      "frozen": 7,
+      "dairy": 6,
+      "snacks": 7,
+      "flowers": 8,
+      "beverage": 7
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a41",
+    "persona": "Charles, 49, a white-collar crime attorney in a Midtown firm, lives in Chelsea. Type-A personality; shops TJ's exactly once a week on Wednesday evenings with a printed list ordered by store layout. Omnivore, focused on healthy weeknight dinners.",
+    "trip_intent": "efficient Wednesday evening weekly stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "wild salmon",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "fresh asparagus",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "arugula",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "cherry tomatoes",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "lemon",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "brown rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "whole grain crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "white wine",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "sparkling water",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "Greek yogurt",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 8,
+      "produce": 7,
+      "dairy": 6,
+      "snacks": 5,
+      "cheese": 6,
+      "beverage": 5
+    },
+    "budget_minutes": 28,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a42",
+    "persona": "Isabella, 18, a high school senior at Stuyvesant High who lives in Battery Park City. She has a free period and walked over to TJ's with friends to browse and buy snacks. First time shopping alone; very excited about the experience.",
+    "trip_intent": "fun snack browsing trip with friends",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "sample station food",
+        "zone": "Z16_SAMPLE_STATION",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "sour candy",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "coconut clusters",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "kombucha",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "seasonal flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 4,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 10,
+      "beverage": 7,
+      "flowers": 7,
+      "frozen": 5,
+      "bakery": 5,
+      "prepared_foods": 5
+    },
+    "budget_minutes": 20,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a43",
+    "persona": "Emmanuel, 56, a Congolese-American pastor living in the Bronx. Shops TJ's once a month when visiting his daughter near Union Square. Buys specialty items for his wife who follows a strictly halal diet. Very systematic and focused.",
+    "trip_intent": "monthly specialty halal-friendly pantry restock",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "canned chickpeas",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "canned lentils",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "olive oil",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "dried figs",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "dates",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "basmati rice",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "canned tomatoes",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fresh spinach",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fresh garlic",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "mint tea",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 7,
+      "snacks": 6,
+      "dairy": 3,
+      "frozen": 4,
+      "beverage": 5,
+      "flowers": 3
+    },
+    "budget_minutes": 35,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a44",
+    "persona": "Jenna, 33, a Brooklyn-based personal stylist. Lives in Park Slope with her girlfriend. They're both food-conscious\u2014whole foods, minimal processed items. Jenna does the grocery run every Sunday morning; her girlfriend is the cook. She goes by feel and what looks good.",
+    "trip_intent": "intuitive Sunday morning produce and whole food run",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "seasonal vegetables",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fresh herbs",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "fresh fruit medley",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "sourdough loaf",
+        "zone": "Z21_BAKERY",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "aged gruy\u00e8re",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "organic eggs",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "fresh flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 10,
+      "flowers": 9,
+      "bakery": 8,
+      "cheese": 7,
+      "dairy": 6,
+      "wine": 6
+    },
+    "budget_minutes": 25,
+    "route_style": "wander"
+  },
+  {
+    "agent_id": "a45",
+    "persona": "Rashid, 38, a Jordanian-American urban planner living in Astoria, Queens. Muslim, follows halal diet but is relaxed about it when eating out. Loves cooking Middle Eastern food at home. Passes through Union Square on the subway and stops at TJ's when he needs pantry items.",
+    "trip_intent": "Middle Eastern pantry stock-up",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "hummus",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "pita bread",
+        "zone": "Z21_BAKERY",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "za'atar spice",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "tahini",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "canned chickpeas",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "cucumber",
+        "zone": "Z17_PRODUCE_TABLE_1",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "tomatoes",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "lemon",
+        "zone": "Z18_PRODUCE_TABLE_2",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "mint tea",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "baklava bites",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "produce": 7,
+      "snacks": 6,
+      "dairy": 5,
+      "prepared_foods": 6,
+      "bakery": 7,
+      "beverage": 4
+    },
+    "budget_minutes": 30,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a46",
+    "persona": "Teresa, 62, an Italian-American retired accountant living in Bensonhurst, Brooklyn. She takes the subway to Union Square twice a month just for TJ's\u2014she has a thing for their imported cheeses and wines. Widowed, cooks for herself and occasionally for her grandchildren.",
+    "trip_intent": "bimonthly Italian specialty shop",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "Parmigiano-Reggiano",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "fresh mozzarella",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "pecorino romano",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "Chianti wine",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "pasta di Gragnano",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "canned San Marzano tomatoes",
+        "zone": "Z05_AISLE_B_CANNED_PASTA",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "extra virgin olive oil",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "fresh basil",
+        "zone": "Z19_PRODUCE_TABLE_3",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "Italian bread",
+        "zone": "Z21_BAKERY",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "biscotti",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "cheese": 10,
+      "wine": 9,
+      "bakery": 8,
+      "produce": 7,
+      "snacks": 5,
+      "flowers": 5
+    },
+    "budget_minutes": 40,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a47",
+    "persona": "Kenji, 31, a Japanese-American software engineer at a Union Square startup. Lives in the Flatiron district\u2014walks to TJ's during lunch break when he forgets breakfast or wants afternoon snacks. Pescatarian, calorie-aware.",
+    "trip_intent": "lunchtime snack and breakfast run",
+    "archetype": "quick_trip",
+    "shopping_list": [
+      {
+        "item": "smoked salmon packet",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "rice crackers",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "green tea",
+        "zone": "Z07_AISLE_D_COFFEE_BREAKFAST",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "yogurt cup",
+        "zone": "Z02_DAIRY_WEST_WALL",
+        "priority": 7,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "snacks": 8,
+      "beverage": 7,
+      "dairy": 6,
+      "produce": 5,
+      "prepared_foods": 6,
+      "frozen": 4
+    },
+    "budget_minutes": 11,
+    "route_style": "list_order"
+  },
+  {
+    "agent_id": "a48",
+    "persona": "Brenda, 47, an African-American therapist in private practice in Gramercy. Lives in Prospect Heights, Brooklyn. Self-described foodie; hosts dinner parties monthly. Shops TJ's specifically for wine and seasonal specialty items. Came after her last patient session on a Thursday.",
+    "trip_intent": "monthly dinner party wine and specialty items",
+    "archetype": "stock_up",
+    "shopping_list": [
+      {
+        "item": "cabernet sauvignon",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 10,
+        "substitutable": false
+      },
+      {
+        "item": "pinot grigio",
+        "zone": "Z14_WINE_END_CAP",
+        "priority": 9,
+        "substitutable": true
+      },
+      {
+        "item": "seasonal endcap feature",
+        "zone": "Z12_ENDCAP_WEST_D",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "triple cream brie",
+        "zone": "Z15_CHEESE_ISLAND",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "honeycomb",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": false
+      },
+      {
+        "item": "fancy crackers variety",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "mixed olives",
+        "zone": "Z06_AISLE_C_INTL_CONDIMENTS",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "fresh flowers mixed bouquet",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "dark chocolate bark",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 6,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "wine": 10,
+      "cheese": 9,
+      "flowers": 8,
+      "snacks": 7,
+      "produce": 5,
+      "bakery": 6
+    },
+    "budget_minutes": 32,
+    "route_style": "perimeter_first"
+  },
+  {
+    "agent_id": "a49",
+    "persona": "Grace, 20, a sophomore at The New School studying fashion design. Lives in the East Village with two roommates. On a tight budget, vegan, and very interested in aesthetics\u2014always photographs what she buys for Instagram. Came for a spontaneous post-class browse.",
+    "trip_intent": "spontaneous post-class vegan browse and small haul",
+    "archetype": "browser",
+    "shopping_list": [
+      {
+        "item": "seasonal flowers",
+        "zone": "Z22_FLOWERS_SEASONAL",
+        "priority": 8,
+        "substitutable": true
+      },
+      {
+        "item": "oat milk latte can",
+        "zone": "Z03_BEVERAGE_EAST_WALL",
+        "priority": 7,
+        "substitutable": true
+      },
+      {
+        "item": "sample station food",
+        "zone": "Z16_SAMPLE_STATION",
+        "priority": 9,
+        "substitutable": false
+      },
+      {
+        "item": "dark chocolate bar",
+        "zone": "Z23_IMPULSE_QUEUE",
+        "priority": 6,
+        "substitutable": true
+      },
+      {
+        "item": "freeze dried mango",
+        "zone": "Z04_AISLE_A_SNACKS",
+        "priority": 5,
+        "substitutable": true
+      },
+      {
+        "item": "frozen cauliflower bites",
+        "zone": "Z01_FROZEN_BACK_WALL",
+        "priority": 5,
+        "substitutable": true
+      }
+    ],
+    "impulse_affinities": {
+      "flowers": 10,
+      "snacks": 9,
+      "beverage": 8,
+      "frozen": 5,
+      "produce": 7,
+      "bakery": 6
+    },
+    "budget_minutes": 20,
+    "route_style": "wander"
+  }
+]
