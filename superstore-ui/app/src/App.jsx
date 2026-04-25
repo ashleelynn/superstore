@@ -152,6 +152,24 @@ const AISLE_LABELS = [
   { x: 91, y: 50, label: 'Photo Kiosk', size: 1.2 },
 ];
 
+/* ─── Label prettifier for raw zone IDs ─────────────── */
+const LABEL_OVERRIDES = {
+  Z04_AISLE_A_SNACKS: 'SNACKS',
+  Z05_AISLE_B_CANNED_PASTA: 'PASTA',
+  Z06_AISLE_C_INTL_CONDIMENTS: 'CONDIMENTS',
+  Z07_AISLE_D_COFFEE_BREAKFAST: 'COFFEE / BREAKFAST',
+  Z08_AISLE_E_HOUSEHOLD_PAPER: 'HOUSEHOLD / PAPER',
+  Z15_CHEESE_ISLAND: 'CHEESE ISLAND',
+};
+function prettyLabel(raw) {
+  if (!raw || typeof raw !== 'string') return raw;
+  if (LABEL_OVERRIDES[raw]) return LABEL_OVERRIDES[raw];
+  // Generic fallback: strip leading "Z##_" and "AISLE_X_", convert _ to spaces.
+  let s = raw.replace(/^Z\d+_/i, '').replace(/^AISLE_[A-Z]_/i, '');
+  s = s.replace(/_/g, ' ');
+  return s;
+}
+
 /* ─── Shelf geometry helpers ─────────────────────────── */
 // Returns the per-segment bounds for a shelf so that hover targets line up
 // with the visual divider marks. Long horizontal shelves split into N pieces;
@@ -271,7 +289,7 @@ function FloorSVG({ shelves, heat = [], onHover, onClick, selectedId, selectedSe
                     fill={ink} fontWeight="700"
                     textAnchor="middle" letterSpacing="0.04"
                     style={{ textTransform: 'uppercase', pointerEvents: 'none' }}>
-                {seg.label}
+                {prettyLabel(seg.label)}
               </text>
             ))}
             {/* Single shelf label (no segments) */}
@@ -282,7 +300,7 @@ function FloorSVG({ shelves, heat = [], onHover, onClick, selectedId, selectedSe
                 fill={ink} fontWeight="700"
                 textAnchor="middle" letterSpacing="0.06"
                 style={{ textTransform: 'uppercase', pointerEvents: 'none' }}>
-                {s.label}
+                {prettyLabel(s.label)}
               </text>
             )}
             {/* Vertical shelf labels (rotated) */}
@@ -294,7 +312,7 @@ function FloorSVG({ shelves, heat = [], onHover, onClick, selectedId, selectedSe
                 fill={ink} fontWeight="700"
                 textAnchor="middle" letterSpacing="0.06"
                 style={{ textTransform: 'uppercase', pointerEvents: 'none' }}>
-                {s.label}
+                {prettyLabel(s.label)}
               </text>
             )}
           </g>
@@ -428,8 +446,83 @@ function agentPosOf(a, t) {
   return { x: A.x + (B.x - A.x) * lf, y: A.y + (B.y - A.y) * lf };
 }
 
+/* ─── CSV parsing for product catalog upload ─────────── */
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+      else if (c === '"') inQ = false;
+      else cur += c;
+    } else {
+      if (c === '"') inQ = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (cur !== '' || row.length) { row.push(cur); rows.push(row); row = []; cur = ''; }
+        if (c === '\r' && text[i + 1] === '\n') i++;
+      } else cur += c;
+    }
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+function csvToProducts(text) {
+  const rows = parseCSV(text);
+  if (rows.length < 2) return [];
+  const header = rows[0].map(h => h.toLowerCase().trim());
+  const idx = (k) => header.indexOf(k);
+  const cols = { name: idx('name'), brand: idx('brand'), cat: idx('cat'),
+                 price: idx('price'), margin: idx('margin'),
+                 dest: idx('dest'), imp: idx('imp') };
+  if (cols.name < 0) return [];
+  return rows.slice(1)
+    .filter(r => r[cols.name] && r[cols.name].trim())
+    .map(r => ({
+      name: r[cols.name].trim(),
+      brand: cols.brand >= 0 ? (r[cols.brand] || '').trim() : '',
+      cat: cols.cat >= 0 ? (r[cols.cat] || '').trim().toLowerCase() : '',
+      price: cols.price >= 0 ? parseFloat(r[cols.price]) || 0 : 0,
+      margin: cols.margin >= 0 ? parseFloat(r[cols.margin]) || 0 : 0,
+      dest: cols.dest >= 0 ? parseFloat(r[cols.dest]) || 0.5 : 0.5,
+      imp: cols.imp >= 0 ? parseFloat(r[cols.imp]) || 0.3 : 0.3,
+    }));
+}
+
 /* ─── Screen 1: Inputs ─────────────────────────────────── */
 function InputScreen({ profile, setProfile, onGenerate }) {
+  const [catalog, setCatalog] = useState(PRODUCTS);
+  const [dragOver, setDragOver] = useState(false);
+  const [uploadErr, setUploadErr] = useState('');
+  const fileInputRef = useRef(null);
+
+  const handleFiles = (files) => {
+    setUploadErr('');
+    const file = files?.[0];
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      setUploadErr('Please upload a .csv file');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const products = csvToProducts(String(reader.result));
+        if (!products.length) {
+          setUploadErr('No rows parsed — header must include "name"');
+          return;
+        }
+        PRODUCTS.length = 0;
+        products.forEach(p => PRODUCTS.push(p));
+        setCatalog([...PRODUCTS]);
+      } catch (err) {
+        setUploadErr('Failed to parse CSV');
+      }
+    };
+    reader.readAsText(file);
+  };
+
   return (
     <div className="screen" style={{ padding: '20px 32px 60px', maxWidth: 1480, margin: '0 auto' }}>
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 32, gap: 32 }}>
@@ -444,7 +537,7 @@ function InputScreen({ profile, setProfile, onGenerate }) {
             <span> the most.</span>
           </h1>
           <p style={{ fontSize: 17, color: 'var(--ink-2)', maxWidth: 560, lineHeight: 1.45, marginTop: 18 }}>
-            Tell us who you are, what you sell, and where it goes. superstore runs 500 simulated shoppers and tells you where each product earns the most.
+            Tell us who you are, what you sell, and where it goes. superstore runs 50 simulated shoppers and tells you where each product earns the most.
           </p>
         </div>
         <div className="glass pressable" style={{ padding: 18, width: 240, transform: 'rotate(-2deg)' }}>
@@ -480,13 +573,36 @@ function InputScreen({ profile, setProfile, onGenerate }) {
 
         {/* B: Catalog */}
         <div className="glass" style={{ padding: 24, display: 'flex', flexDirection: 'column' }}>
-          <CardHeader idx="B" title="Product catalog" sub={`${PRODUCTS.length} SKUs loaded`} />
-          <button disabled style={{
-            padding: '10px 12px', borderRadius: 12,
-            border: '1px dashed rgba(10,20,16,0.25)', background: 'rgba(255,255,255,0.35)',
-            color: 'var(--muted)', fontSize: 12, cursor: 'not-allowed',
-            fontFamily: 'Geist Mono, monospace', marginBottom: 12,
-          }}>⤴  upload csv  ·  coming soon</button>
+          <CardHeader idx="B" title="Product catalog" sub={`${catalog.length} SKUs loaded`} />
+          <label
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragEnter={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => { e.preventDefault(); setDragOver(false); handleFiles(e.dataTransfer.files); }}
+            style={{
+              display: 'block', textAlign: 'center',
+              padding: '14px 12px', borderRadius: 12,
+              border: `1px dashed ${dragOver ? 'var(--lime-deep)' : 'rgba(10,20,16,0.25)'}`,
+              background: dragOver ? 'rgba(180,220,120,0.25)' : 'rgba(255,255,255,0.35)',
+              color: dragOver ? 'var(--lime-deep)' : 'var(--muted)',
+              fontSize: 12, cursor: 'pointer',
+              fontFamily: 'Geist Mono, monospace', marginBottom: 12,
+              transition: 'background 120ms, border-color 120ms, color 120ms',
+            }}>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".csv,text/csv"
+              onChange={(e) => { handleFiles(e.target.files); e.target.value = ''; }}
+              style={{ display: 'none' }}
+            />
+            ⤴  {dragOver ? 'drop csv here' : 'upload csv  ·  drag & drop or click'}
+          </label>
+          {uploadErr && (
+            <div className="mono" style={{ fontSize: 11, color: '#c0392b', marginBottom: 8 }}>
+              {uploadErr}
+            </div>
+          )}
           <div className="scroll" style={{
             flex: 1, maxHeight: 220, overflowY: 'auto',
             border: '1px solid rgba(10,20,16,0.1)', borderRadius: 12,
@@ -505,12 +621,12 @@ function InputScreen({ profile, setProfile, onGenerate }) {
                 </tr>
               </thead>
               <tbody>
-                {PRODUCTS.map((p, i) => (
+                {catalog.map((p, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid rgba(10,20,16,0.06)' }}>
                     <td style={{ padding: '7px 10px', fontWeight: 500 }}>{p.name}</td>
                     <td style={{ padding: '7px 10px', fontWeight: 500, fontStyle: 'italic', fontFamily: 'Instrument Serif, serif', fontSize: 14 }}>{p.brand || '—'}</td>
                     <td className="mono" style={{ padding: '7px 10px', color: 'var(--muted)', fontSize: 11 }}>{p.cat}</td>
-                    <td className="mono" style={{ padding: '7px 10px' }}>${p.price.toFixed(2)}</td>
+                    <td className="mono" style={{ padding: '7px 10px' }}>${(p.price ?? 0).toFixed(2)}</td>
                     <td className="mono" style={{ padding: '7px 10px', color: 'var(--lime-deep)', fontWeight: 600 }}>{p.margin}%</td>
                   </tr>
                 ))}
@@ -538,7 +654,7 @@ function InputScreen({ profile, setProfile, onGenerate }) {
               fontFamily: 'Geist Mono, monospace', fontSize: 12, cursor: 'pointer',
               borderRadius: 999, background: 'transparent',
             }}>
-              <option>Northvale Market — Flagship</option>
+              <option>Union Square Trader Joe's</option>
               <option disabled>Small Bodega — coming soon</option>
               <option disabled>Mid‑size Grocery — coming soon</option>
             </select>
@@ -549,7 +665,7 @@ function InputScreen({ profile, setProfile, onGenerate }) {
       {/* CTA */}
       <div className="glass" style={{ padding: '14px 22px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderRadius: 999 }}>
         <div className="mono" style={{ fontSize: 11, color: 'var(--ink-2)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-          ↳ generates 5–10 candidate layouts · 500 agents on each · picks highest‑revenue
+          ↳ generates 5–10 candidate layouts · 50 agents on each · picks highest‑revenue
         </div>
         <button className="btn-lime" onClick={onGenerate} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span>Generate layout</span>
@@ -954,7 +1070,7 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
             <Legend dot="#6B7BFF" l="endcap" />
           </div>
           <div className="mono" style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-            ↳ {hoverShelf ? `inspecting · ${hoverShelf.label || 'endcap'}${hoverSeg && hoverSeg.total > 1 ? ` › ${hoverSeg.label}` : ''}` : 'click a shelf to pin · hover to peek'}
+            ↳ {hoverShelf ? `inspecting · ${prettyLabel(hoverShelf.label) || 'endcap'}${hoverSeg && hoverSeg.total > 1 ? ` › ${prettyLabel(hoverSeg.label)}` : ''}` : 'click a shelf to pin · hover to peek'}
           </div>
         </div>
       </div>
@@ -1058,8 +1174,8 @@ function ShelfPopover({ shelf, segment, pos, pinned, onClose }) {
     : 'translate(-50%, calc(-100% - 14px))';
   const transformOrigin = flipBelow ? 'top center' : 'bottom center';
   const heading = (segment && segment.total > 1)
-    ? `${shelf.label || 'Endcap'} › ${segment.label}`
-    : (shelf.label || 'Endcap');
+    ? `${prettyLabel(shelf.label) || 'Endcap'} › ${prettyLabel(segment.label)}`
+    : (prettyLabel(shelf.label) || 'Endcap');
   return (
     <div className="shelf-pop" style={{
       position: 'absolute',
@@ -1176,7 +1292,7 @@ function ShelfDetail({ shelf }) {
     <div style={{ animation: 'screenIn 240ms cubic-bezier(.22,.9,.3,1) both' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
         <span style={{ width: 12, height: 12, borderRadius: 4, background: CAT_COLORS[shelf.cat] || '#999', boxShadow: '0 0 0 1px rgba(10,20,16,0.3), 0 2px 4px rgba(10,20,16,0.15)' }} />
-        <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.01em' }}>{shelf.label || 'Endcap'}</div>
+        <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.01em' }}>{prettyLabel(shelf.label) || 'Endcap'}</div>
         <span className="glass-pill mono" style={{ marginLeft: 'auto', fontSize: 10, padding: '3px 10px', textTransform: 'uppercase' }}>
           {shelf.cat}
         </span>
