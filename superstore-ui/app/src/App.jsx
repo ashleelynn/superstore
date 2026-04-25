@@ -1375,7 +1375,7 @@ function Metric({ label, baseline, value, delta, big }) {
 /* ─── App ─────────────────────────────────────────────── */
 function App() {
   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-    "agentCount": 60,
+    "agentCount": 50,
     "simSpeed": 1,
     "showHeat": false,
     "showAisleLabels": false,
