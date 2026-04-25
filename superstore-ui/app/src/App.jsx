@@ -247,7 +247,8 @@ function FloorSVG({ shelves, heat = [], onHover, onClick, selectedId, selectedSe
         const horizontal = !s.vertical && s.w > s.h;
         const segs = shelfSegments(s);
         const showSegmentLabels = segs.length > 1 && horizontal && (s.w / segs.length) >= 7;
-        const showSingleLabel = segs.length === 1 && horizontal && s.w >= 9 && s.h >= 2.4 && s.label;
+        const showSingleLabel = segs.length === 1 && horizontal && s.w >= 3 && s.h >= 1 && s.label;
+        const singleLabelFont = Math.min(1.1, s.h * 0.7);
         const sideFill = shadeHex(cat, 0.72);
         const ink = labelInk(cat);
         return (
@@ -295,8 +296,8 @@ function FloorSVG({ shelves, heat = [], onHover, onClick, selectedId, selectedSe
             {/* Single shelf label (no segments) */}
             {showSingleLabel && (
               <text
-                x={s.x + s.w / 2} y={s.y + s.h / 2 + 0.42}
-                fontSize="1.1" fontFamily="Geist, sans-serif"
+                x={s.x + s.w / 2} y={s.y + s.h / 2 + singleLabelFont * 0.38}
+                fontSize={singleLabelFont} fontFamily="Geist, sans-serif"
                 fill={ink} fontWeight="700"
                 textAnchor="middle" letterSpacing="0.06"
                 style={{ textTransform: 'uppercase', pointerEvents: 'none' }}>
