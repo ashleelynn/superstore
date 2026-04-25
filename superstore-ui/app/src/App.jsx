@@ -26,7 +26,7 @@ function Logo({ size = 32 }) {
           <path d="M6 16 Q12 19.5 18 16" stroke="#C7FF4D" strokeWidth="1.6" strokeLinecap="round" fill="none" />
         </svg>
       </div>
-      <span style={{ fontWeight: 700, fontSize: size * 0.7, letterSpacing: '-0.03em' }}>mili</span>
+      <span style={{ fontWeight: 700, fontSize: size * 0.7, letterSpacing: '-0.03em' }}>superstore</span>
     </div>
   );
 }
@@ -438,13 +438,13 @@ function InputScreen({ profile, setProfile, onGenerate }) {
             <span style={{ color: 'var(--lime-deep)' }}>●</span> Step 01 · Inputs · ~90s setup
           </div>
           <h1 style={{ fontSize: 84, lineHeight: 0.95, letterSpacing: '-0.045em', fontWeight: 600 }}>
-            Design your store<br/>
-            <span className="serif" style={{ fontWeight: 400, fontSize: 86 }}>before</span>
-            <span> you open</span><br/>
-            <span> the doors.</span>
+            Put every product<br/>
+            <span> where it </span>
+            <span className="serif" style={{ fontWeight: 400, fontSize: 86 }}>earns</span><br/>
+            <span> the most.</span>
           </h1>
           <p style={{ fontSize: 17, color: 'var(--ink-2)', maxWidth: 560, lineHeight: 1.45, marginTop: 18 }}>
-            Tell us who you are, what you sell, and where it goes. mili runs 500 simulated shoppers and tells you where each product earns the most.
+            Tell us who you are, what you sell, and where it goes. superstore runs 500 simulated shoppers and tells you where each product earns the most.
           </p>
         </div>
         <div className="glass pressable" style={{ padding: 18, width: 240, transform: 'rotate(-2deg)' }}>
@@ -860,7 +860,7 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
             Step 03 · Insights · 7 layouts evaluated
           </div>
           <h2 style={{ fontSize: 56, lineHeight: 0.96, letterSpacing: '-0.035em', fontWeight: 600 }}>
-            mili recommends <span className="serif" style={{ fontWeight: 400 }}>+8.0%</span> revenue<br/>
+            superstore recommends <span className="serif" style={{ fontWeight: 400 }}>+8.0%</span> revenue<br/>
             from a quiet rearrangement.
           </h2>
         </div>
@@ -877,7 +877,7 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em' }}>mili Recommendation</span>
+              <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em' }}>superstore Recommendation</span>
               <span style={{
                 fontSize: 10, padding: '3px 9px', borderRadius: 999,
                 background: 'linear-gradient(180deg, #DEFF7A, #B8EE38)',
@@ -971,7 +971,7 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
           ↳ calibrated · larson, bradlow & fader (2005) · 27,000 rfid‑tracked shoppers
         </span>
         <span className="mono" style={{ fontSize: 11, color: 'var(--lime-deep)', letterSpacing: '0.04em', fontWeight: 600 }}>
-          mili · v0.3 · 2026
+          superstore · v0.3 · 2026
         </span>
       </div>
     </div>
@@ -1209,7 +1209,7 @@ function ShelfDetail({ shelf }) {
           boxShadow: '0 4px 14px -4px rgba(123,201,30,0.5)',
         }}>
           <div className="mono" style={{ fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-            why mili moved this here
+            why superstore moved this here
           </div>
           <div style={{ fontSize: 12, marginTop: 4, lineHeight: 1.4 }}>
             High impulse score · within 20 ft of checkout · counterclockwise path bias.
