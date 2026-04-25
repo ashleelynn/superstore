@@ -10,3 +10,5 @@ dist/
 build/
 .vercel/
 *.ipynb_checkpoints/
+*.png
+!schemas/*.png
