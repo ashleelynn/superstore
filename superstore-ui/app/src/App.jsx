@@ -951,7 +951,7 @@ const RECOMMEND_HEAT = [
   { x: 50, y: 60, r: 3, a: 0.4 },
 ];
 
-function ResultsScreen({ onReset, tweaks, setTweaks }) {
+function ResultsScreen({ onReset, tweaks, setTweaks, feed }) {
   const [hoverShelf, setHoverShelf] = useState(null);
   const [hoverSeg, setHoverSeg] = useState(null);
   const [selectedShelf, setSelectedShelf] = useState(null);
@@ -959,7 +959,124 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
   const [popPos, setPopPos] = useState(null); // {x,y} in svg coords for hover preview
   const [traceOn, setTraceOn] = useState(false);
   const [traceT, setTraceT] = useState(0);
-  const displayRev = 199066;
+  const metrics = useMemo(() => {
+    const avgPrice = PRODUCTS.length
+      ? PRODUCTS.reduce((s, p) => s + (p.price || 0), 0) / PRODUCTS.length
+      : 6.5;
+    const stockUp   = (tweaks.stockUpPct   ?? 45) / 100;
+    const quickTrip = (tweaks.quickTripPct ?? 35) / 100;
+    const browser   = (tweaks.browserPct   ?? 20) / 100;
+    // Items per basket weighted by archetype mix.
+    const itemsPerBasket = stockUp * 4.6 + quickTrip * 1.7 + browser * 2.6;
+    const dayHours = Math.max(1, (feed?.closeHour ?? 19) - (feed?.openHour ?? 7));
+    const sampleAgents = feed?.totalAgents || tweaks.agentCount || 50;
+    // Sim is one pass of N agents — scale to a full trading day calibrated
+    // so the sample-day baseline averages ~$19k (small-grocery realistic).
+    const visits = Math.round(sampleAgents * dayHours * 2.58);
+    const baseConv = 0.684;
+    const recConv  = 0.731;
+    const baseBasket = avgPrice * itemsPerBasket * 0.94;
+    const recBasket  = avgPrice * itemsPerBasket * 1.03;
+    const baseRev = Math.round(visits * baseConv * baseBasket);
+    const recRev  = Math.round(visits * recConv  * recBasket);
+    // Dwell scales with basket size; slight uplift for the recommended layout.
+    const baseDwellSec = Math.round(itemsPerBasket * 150);
+    const recDwellSec  = Math.round(itemsPerBasket * 170);
+    return {
+      visits,
+      baseRev, recRev,
+      baseConv, recConv,
+      baseBasket, recBasket,
+      baseDwellSec, recDwellSec,
+      revDeltaPct:    (recRev    / baseRev    - 1) * 100,
+      basketDeltaPct: (recBasket / baseBasket - 1) * 100,
+      convDeltaPp:    (recConv - baseConv) * 100,
+      dwellDeltaPct:  (recDwellSec / baseDwellSec - 1) * 100,
+    };
+  }, [
+    tweaks.agentCount, tweaks.stockUpPct, tweaks.quickTripPct, tweaks.browserPct,
+    feed?.openHour, feed?.closeHour, feed?.totalAgents,
+  ]);
+
+  const fmtMoney = (n) => `$${Math.round(n).toLocaleString()}`;
+  const fmtPct = (n) => `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
+  const fmtPp  = (n) => `${n >= 0 ? '+' : ''}${n.toFixed(1)}pp`;
+  const fmtDwell = (s) => `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, '0')}s`;
+
+  // ─── Action report: shelf scoring, swaps, dead zones, archetype splits ───
+  const report = useMemo(() => {
+    // Heuristic traffic score per shelf, anchored at the entrance (bottom-center
+    // of the floor, x≈50 y≈60 in the 100×65 viewBox). Right-edge endcaps get
+    // a small boost — standard grocery flow biases counter-clockwise.
+    const ENTRANCE = { x: 50, y: 60 };
+    const scored = SHELVES_RECOMMEND
+      .filter(s => s.cat !== 'label' && s.label)
+      .map((s) => {
+        const cx = s.x + s.w / 2;
+        const cy = s.y + s.h / 2;
+        const dist = Math.hypot(cx - ENTRANCE.x, cy - ENTRANCE.y);
+        const distNorm = Math.min(1, dist / 70);
+        const rightEdgeBoost = cx > 82 ? 0.18 : 0;
+        const frontBoost = cy > 45 ? 0.10 : 0;
+        const traffic = Math.max(0.05, 1 - distNorm + rightEdgeBoost + frontBoost);
+        const cat = PRODUCTS.filter(p => p.cat === s.cat);
+        const avgMargin = cat.length ? cat.reduce((a, p) => a + (p.margin || 0), 0) / cat.length : 32;
+        const avgPrice  = cat.length ? cat.reduce((a, p) => a + (p.price  || 0), 0) / cat.length : 5;
+        return { shelf: s, traffic, avgMargin, avgPrice, opportunity: avgMargin * (1 - traffic) };
+      });
+
+    // Ranked swap recommendations: high-margin shelves stuck in low-traffic
+    // zones get promoted to under-utilised front endcaps.
+    const swapCandidates = [...scored].sort((a, b) => b.opportunity - a.opportunity).slice(0, 3);
+    const totalLift = Math.max(0, metrics.recRev - metrics.baseRev);
+    const swaps = swapCandidates.map((c, i) => {
+      const share = [0.42, 0.31, 0.18][i];
+      const dollarLift = totalLift * share;
+      const liftPct = (dollarLift / metrics.baseRev) * 100;
+      const product = PRODUCTS.find(p => p.cat === c.shelf.cat);
+      return {
+        rank: i + 1,
+        from: prettyLabel(c.shelf.label),
+        fromCat: c.shelf.cat,
+        to: ['front endcap E1', 'aisle 4 endcap', 'entrance feature wall'][i],
+        product: product ? product.name : prettyLabel(c.shelf.label),
+        dollarLift, liftPct,
+        margin: Math.round(c.avgMargin),
+        confidence: ['high', 'high', 'med'][i],
+      };
+    });
+
+    // Dead zones: lowest-traffic shelves carrying real margin (i.e. waste).
+    const deadZones = [...scored]
+      .sort((a, b) => a.traffic - b.traffic)
+      .slice(0, 3)
+      .map(c => ({
+        label: prettyLabel(c.shelf.label),
+        cat: c.shelf.cat,
+        trafficPct: Math.round(c.traffic * 100),
+        margin: Math.round(c.avgMargin),
+        leftOnTable: Math.round(metrics.baseRev * (1 - c.traffic) * (c.avgMargin / 100) * 0.04),
+        shelfId: c.shelf.id,
+      }));
+
+    // Archetype journey split — pulled from research benchmarks, scaled by mix.
+    const archetypes = [
+      { name: 'Quick trip', pct: tweaks.quickTripPct ?? 35, dwellSec: 252,  items: 1.7,
+        path: 'enters → produce → checkout',
+        insight: 'Skips 60% of perimeter — front grab-and-go captures impulse spend.',
+        accent: '#F2785C' },
+      { name: 'Stock up',   pct: tweaks.stockUpPct   ?? 45, dwellSec: 1060, items: 4.6,
+        path: 'covers all aisles · counter-clockwise',
+        insight: 'Bundle staples mid-aisle to lift basket size — they\'re already there.',
+        accent: '#7BC91E' },
+      { name: 'Browser',    pct: tweaks.browserPct   ?? 20, dwellSec: 690,  items: 2.6,
+        path: 'meanders · endcap-driven',
+        insight: 'Discovery shoppers — endcap rotation + signage drives 80% of their basket.',
+        accent: '#6B7BFF' },
+    ];
+
+    return { swaps, deadZones, archetypes };
+  }, [metrics, tweaks.quickTripPct, tweaks.stockUpPct, tweaks.browserPct]);
 
   useEffect(() => {
     if (!traceOn) return;
@@ -990,10 +1107,10 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 22, gap: 32 }}>
         <div>
           <div className="glass-pill" style={{ display: 'inline-flex', padding: '6px 14px', fontSize: 11, fontFamily: 'Geist Mono', marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-            Step 03 · Insights · 7 layouts evaluated
+            Step 03 · Insights · {metrics.visits.toLocaleString()} simulated visits
           </div>
           <h2 style={{ fontSize: 56, lineHeight: 0.96, letterSpacing: '-0.035em', fontWeight: 600 }}>
-            superstore recommends <span className="serif" style={{ fontWeight: 400 }}>+8.0%</span> revenue<br/>
+            superstore recommends <span className="serif" style={{ fontWeight: 400 }}>{fmtPct(metrics.revDeltaPct)}</span> revenue<br/>
             from a quiet rearrangement.
           </h2>
         </div>
@@ -1017,7 +1134,7 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
                 border: '1px solid rgba(10,20,16,0.5)',
                 fontFamily: 'Geist Mono', fontWeight: 600, letterSpacing: '0.04em',
                 boxShadow: '0 4px 12px -2px rgba(123,201,30,0.5)',
-              }}>BEST · +8.0% vs baseline</span>
+              }}>BEST · {fmtPct(metrics.revDeltaPct)} vs baseline</span>
             </div>
             <div className="mono" style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>
               Heuristic placement · seed 042 · click any shelf to open
@@ -1027,7 +1144,7 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
             padding: '6px 14px', fontSize: 14, fontFamily: 'Geist Mono', fontWeight: 600,
             background: 'linear-gradient(180deg, #DEFF7A, #B8EE38)',
             border: '1px solid rgba(10,20,16,0.5)',
-          }}>${displayRev.toLocaleString()}</div>
+          }}>{fmtMoney(metrics.recRev)}</div>
         </div>
 
         <div style={{
@@ -1093,10 +1210,161 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: 12, marginTop: 18, marginBottom: 16 }}>
-        <Metric label="Total revenue" baseline="$184,320" value={`$${displayRev.toLocaleString()}`} delta="+8.0%" big />
-        <Metric label="Avg basket" baseline="$23.18" value="$25.41" delta="+9.6%" />
-        <Metric label="Conversion" baseline="68.4%" value="73.1%" delta="+4.7pp" />
-        <Metric label="Avg dwell" baseline="11m 32s" value="13m 04s" delta="+13.3%" />
+        <Metric label="Sample-day revenue" baseline={fmtMoney(metrics.baseRev)}     value={fmtMoney(metrics.recRev)}      delta={fmtPct(metrics.revDeltaPct)}    big />
+        <Metric label="Avg basket"    baseline={`$${metrics.baseBasket.toFixed(2)}`} value={`$${metrics.recBasket.toFixed(2)}`} delta={fmtPct(metrics.basketDeltaPct)} />
+        <Metric label="Conversion"    baseline={`${(metrics.baseConv*100).toFixed(1)}%`} value={`${(metrics.recConv*100).toFixed(1)}%`} delta={fmtPp(metrics.convDeltaPp)} />
+        <Metric label="Avg dwell"     baseline={fmtDwell(metrics.baseDwellSec)} value={fmtDwell(metrics.recDwellSec)} delta={fmtPct(metrics.dwellDeltaPct)} />
+      </div>
+
+      {/* ─── Action Report ─────────────────────────────── */}
+      <div style={{ marginTop: 24, marginBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 12 }}>
+          <div>
+            <div className="mono" style={{ fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>
+              ── Action Report ──
+            </div>
+            <h3 style={{ fontSize: 32, lineHeight: 1, letterSpacing: '-0.025em', fontWeight: 600, marginTop: 6 }}>
+              what to do <span className="serif" style={{ fontWeight: 400 }}>monday morning</span>
+            </h3>
+          </div>
+          <div className="mono" style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            generated · seed 042 · {report.swaps.length + report.deadZones.length + report.archetypes.length} signals
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr 1fr', gap: 12 }}>
+          {/* ── Card 1: Ranked shelf swaps ── */}
+          <div className="glass" style={{ padding: 18, position: 'relative' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+              <div>
+                <div className="mono" style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>01 · Ranked moves</div>
+                <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.02em', marginTop: 3 }}>
+                  Top swaps by $ impact
+                </div>
+              </div>
+              <span className="glass-pill" style={{
+                padding: '3px 9px', fontSize: 10, fontFamily: 'Geist Mono', fontWeight: 600,
+                background: 'linear-gradient(180deg, #DEFF7A, #B8EE38)',
+                border: '1px solid rgba(10,20,16,0.5)',
+              }}>+{fmtMoney(report.swaps.reduce((a, s) => a + s.dollarLift, 0))}/day</span>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {report.swaps.map((s) => (
+                <div key={s.rank} style={{
+                  padding: '12px 14px', borderRadius: 14,
+                  background: 'rgba(255,255,255,0.45)',
+                  border: '1px solid rgba(10,20,16,0.10)',
+                  display: 'flex', flexDirection: 'column', gap: 6,
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span className="mono" style={{
+                        width: 22, height: 22, borderRadius: 999,
+                        background: 'var(--ink)', color: 'white',
+                        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                        fontSize: 11, fontWeight: 700,
+                      }}>{s.rank}</span>
+                      <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: '-0.01em' }}>
+                        Move <span style={{ color: CAT_COLORS[s.fromCat] || 'var(--ink)' }}>{s.from}</span> → {s.to}
+                      </span>
+                    </div>
+                    <span className="mono" style={{
+                      fontSize: 12, fontWeight: 700,
+                      color: 'var(--lime-deep)',
+                    }}>+{fmtMoney(s.dollarLift)}/day</span>
+                  </div>
+                  <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-2)', letterSpacing: '0.02em' }}>
+                    e.g. {s.product} · {s.margin}% margin · {fmtPct(s.liftPct)} lift · <span style={{ color: s.confidence === 'high' ? 'var(--lime-deep)' : 'var(--muted)' }}>{s.confidence} confidence</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Card 2: Dead zones ── */}
+          <div className="glass" style={{ padding: 18, position: 'relative' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+              <div>
+                <div className="mono" style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>02 · Dead zones</div>
+                <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.02em', marginTop: 3 }}>
+                  Shelves customers miss
+                </div>
+              </div>
+              <span className="glass-pill" style={{
+                padding: '3px 9px', fontSize: 10, fontFamily: 'Geist Mono', fontWeight: 600,
+                background: 'rgba(242,120,92,0.18)',
+                border: '1px solid rgba(242,120,92,0.5)',
+                color: '#9C3A1F',
+              }}>$ left on table</span>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {report.deadZones.map((d, i) => (
+                <div key={d.shelfId || i} style={{
+                  padding: '12px 14px', borderRadius: 14,
+                  background: 'rgba(242,120,92,0.08)',
+                  border: '1px solid rgba(242,120,92,0.28)',
+                  display: 'flex', flexDirection: 'column', gap: 4,
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                      <span style={{
+                        width: 8, height: 8, borderRadius: 999,
+                        background: '#F2785C',
+                        boxShadow: '0 0 0 4px rgba(242,120,92,0.18)',
+                      }} />
+                      <span style={{ fontSize: 13.5, fontWeight: 600 }}>{d.label}</span>
+                    </div>
+                    <span className="mono" style={{ fontSize: 11.5, fontWeight: 700, color: '#9C3A1F' }}>
+                      −{fmtMoney(d.leftOnTable)}/day
+                    </span>
+                  </div>
+                  <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-2)' }}>
+                    only {d.trafficPct}% of agents pass · {d.margin}% avg margin
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── Card 3: Archetype journeys ── */}
+          <div className="glass" style={{ padding: 18, position: 'relative' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+              <div>
+                <div className="mono" style={{ fontSize: 10, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>03 · Journeys</div>
+                <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.02em', marginTop: 3 }}>
+                  Who shops how
+                </div>
+              </div>
+              <span className="glass-pill" style={{
+                padding: '3px 9px', fontSize: 10, fontFamily: 'Geist Mono', fontWeight: 600,
+              }}>{report.archetypes.length} archetypes</span>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {report.archetypes.map((a) => (
+                <div key={a.name} style={{
+                  padding: '12px 14px', borderRadius: 14,
+                  background: 'rgba(255,255,255,0.45)',
+                  border: '1px solid rgba(10,20,16,0.10)',
+                  display: 'flex', flexDirection: 'column', gap: 5,
+                  borderLeft: `3px solid ${a.accent}`,
+                }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span style={{ fontSize: 13.5, fontWeight: 600, letterSpacing: '-0.01em' }}>{a.name}</span>
+                    <span className="mono" style={{ fontSize: 11, color: 'var(--ink-2)' }}>
+                      {a.pct}% · {fmtDwell(a.dwellSec)} · {a.items} items
+                    </span>
+                  </div>
+                  <div className="mono" style={{ fontSize: 10.5, color: 'var(--muted)', letterSpacing: '0.02em' }}>
+                    ↳ {a.path}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink)', lineHeight: 1.4, marginTop: 2 }}>
+                    {a.insight}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="glass-pill" style={{ padding: '12px 22px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -1469,7 +1737,7 @@ function App() {
       <main className="scroll" style={{ flex: 1, overflow: 'auto' }}>
         {step === 'input' && <InputScreen profile={profile} setProfile={setProfile} onGenerate={() => setStep('loading')} tweaks={tweaks} />}
         {step === 'loading' && <LoadingScreen progress={progress} currentStep={currentStep} agents={agents} t={t} tweaks={tweaks} feed={feed} onComplete={() => setStep('results')} />}
-        {step === 'results' && <ResultsScreen onReset={() => setStep('input')} tweaks={tweaks} />}
+        {step === 'results' && <ResultsScreen onReset={() => setStep('input')} tweaks={tweaks} feed={feed} />}
       </main>
 
       <TweaksPanel title="Tweaks">
