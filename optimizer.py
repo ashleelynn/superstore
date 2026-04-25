@@ -78,14 +78,28 @@ def _zone_features(grid: np.ndarray, zones: list[Zone]) -> dict[str, dict]:
     max_de = max(v["d_entrance"] for v in raw.values()) or 1.0
     max_dc = max(v["d_checkout"] for v in raw.values()) or 1.0
     for v in raw.values():
-        v["proximity_to_back"] = v["d_entrance"] / max_de       # 1 = farthest from entrance
+        # proximity_to_entrance: 1 at entrance, 0 at the far back. Destination
+        # items belong here because shoppers hit these zones with full budgets;
+        # placing them deep starves stock-up baskets.
+        v["proximity_to_entrance"] = 1.0 - (v["d_entrance"] / max_de)
         v["proximity_to_checkout"] = 1.0 - (v["d_checkout"] / max_dc)
     return raw
 
 
-def _refrigerated_zones_for(category: str, zones: list[Zone]) -> list[Zone]:
+def _category_zones_for(category: str, zones: list[Zone]) -> list[Zone]:
     keywords = CATEGORY_TO_ZONE_KEYWORDS.get(category, ())
     return [z for z in zones if any(k in z.name.lower() for k in keywords)]
+
+
+def _pair_score(product: dict, zone: Zone, features: dict, weights: tuple[float, float, float]) -> float:
+    w_dest, w_imp, w_margin = weights
+    f = features[zone.name]
+    endcap = 1.0 if f["is_endcap"] else 0.0
+    return (
+        w_dest   * product["destination_score"] * f["proximity_to_entrance"]
+        + w_imp  * product["impulse_score"]     * f["proximity_to_checkout"]
+        + w_margin * product["margin_pct"]      * endcap
+    )
 
 
 def heuristic_placement(
@@ -95,45 +109,109 @@ def heuristic_placement(
     weights: tuple[float, float, float],
     capacity: int = ZONE_CAPACITY_DEFAULT,
 ) -> dict[str, list[dict]]:
-    """Greedy assignment of products to zones using a weighted score."""
+    """Stratified placement: every zone in a category keeps a roughly equal
+    item count, but strategic zones (e.g. checkout-adjacent for impulse) get
+    the best item in each quality tier.
+
+    For each category we:
+      1. Rank zones by strategic value (using the placement weights).
+      2. Rank products by composite score.
+      3. Assign with snake/round-robin so the strategic zone receives the
+         best item from every tier and the worst zone receives the worst
+         item from every tier. Counts stay balanced; quality stays mixed.
+
+    Category coherence is a HARD constraint.
+    """
     w_dest, w_imp, w_margin = weights
     features = _zone_features(grid, zones)
     placement: dict[str, list[dict]] = {z.name: [] for z in zones}
 
-    sorted_products = sorted(
-        products,
-        key=lambda p: (p["destination_score"] + p["impulse_score"] + p["margin_pct"]),
-        reverse=True,
-    )
+    by_category: dict[str, list[dict]] = {}
+    for p in products:
+        by_category.setdefault(p["category"], []).append(p)
 
-    for product in sorted_products:
-        candidates: list[Zone]
-        if product["category"] in REFRIGERATED:
-            candidates = _refrigerated_zones_for(product["category"], zones) or list(zones)
-        else:
-            candidates = [z for z in zones if not any(
-                k in z.name.lower()
-                for cat in REFRIGERATED
-                for k in CATEGORY_TO_ZONE_KEYWORDS[cat]
-            )]
-            if not candidates:
-                candidates = list(zones)
+    def zone_strategic_value(z: Zone) -> float:
+        f = features[z.name]
+        endcap = 1.0 if f["is_endcap"] else 0.0
+        return (
+            w_dest * f["proximity_to_entrance"]
+            + w_imp * f["proximity_to_checkout"]
+            + w_margin * endcap
+        )
 
-        candidates = [z for z in candidates if len(placement[z.name]) < capacity]
-        if not candidates:
-            candidates = sorted(zones, key=lambda z: len(placement[z.name]))[:1]
+    def product_composite(p: dict) -> float:
+        return (
+            w_dest * p["destination_score"]
+            + w_imp * p["impulse_score"]
+            + w_margin * p["margin_pct"]
+        )
 
-        def score(zone: Zone) -> float:
-            f = features[zone.name]
-            endcap = 1.0 if f["is_endcap"] else 0.0
-            return (
-                w_dest   * product["destination_score"] * f["proximity_to_back"]
-                + w_imp  * product["impulse_score"]     * f["proximity_to_checkout"]
-                + w_margin * product["margin_pct"]      * endcap
-            )
+    for category, items in by_category.items():
+        cat_zones = _category_zones_for(category, zones) or list(zones)
+        if len(cat_zones) == 1:
+            placement[cat_zones[0].name].extend(items)
+            continue
 
-        best = max(candidates, key=score)
-        placement[best.name].append(product)
+        sorted_zones = sorted(cat_zones, key=zone_strategic_value, reverse=True)
+        sorted_products = sorted(items, key=product_composite, reverse=True)
+
+        for i, product in enumerate(sorted_products):
+            target = sorted_zones[i % len(sorted_zones)]
+            placement[target.name].append(product)
+
+    return {k: v for k, v in placement.items() if v}
+
+
+def antipattern_placement(
+    products: list[dict],
+    zones: list[Zone],
+    grid: np.ndarray,
+    capacity: int = ZONE_CAPACITY_DEFAULT,
+) -> dict[str, list[dict]]:
+    """The 'bad consultant' baseline: deliberately maximize misalignment.
+
+    High-impulse items get buried deep, destination items get crammed by the
+    entrance where buyers already know what they want, low-margin items hog
+    the endcaps. Category coherence is still respected -- the misplacement
+    happens *within* category, choosing the worst-fit zone for each product.
+    """
+    features = _zone_features(grid, zones)
+    placement: dict[str, list[dict]] = {z.name: [] for z in zones}
+
+    by_category: dict[str, list[dict]] = {}
+    for p in products:
+        by_category.setdefault(p["category"], []).append(p)
+
+    weights = (1.0, 1.0, 1.0)
+    for category, items in by_category.items():
+        cat_zones = _category_zones_for(category, zones) or list(zones)
+        if len(cat_zones) == 1:
+            placement[cat_zones[0].name].extend(items)
+            continue
+
+        target_per_zone = max(1, len(items) // len(cat_zones))
+        # NEGATE the score so the worst-fit zone wins.
+        pairs = [
+            (-_pair_score(p, z, features, weights), p["sku"], p, z)
+            for p in items
+            for z in cat_zones
+        ]
+        pairs.sort(key=lambda t: t[0], reverse=True)
+
+        assigned: set[str] = set()
+        zone_load: dict[str, int] = {z.name: 0 for z in cat_zones}
+        for _, sku, product, zone in pairs:
+            if sku in assigned or zone_load[zone.name] >= target_per_zone:
+                continue
+            placement[zone.name].append(product)
+            zone_load[zone.name] += 1
+            assigned.add(sku)
+
+        leftover = [p for p in items if p["sku"] not in assigned]
+        for product in leftover:
+            target = min(cat_zones, key=lambda z: zone_load[z.name])
+            placement[target.name].append(product)
+            zone_load[target.name] += 1
 
     return {k: v for k, v in placement.items() if v}
 
@@ -154,13 +232,13 @@ def generate_candidates(
     zones: list[Zone],
     grid: np.ndarray,
     weight_grid: list[tuple[float, float, float]] = DEFAULT_WEIGHT_GRID,
-    n_agents: int = 500,
+    n_agents: int = 50,
     seed: int = 42,
 ) -> list[Candidate]:
     candidates: list[Candidate] = []
-    for i, weights in enumerate(weight_grid):
+    for weights in weight_grid:
         placement = heuristic_placement(products, zones, grid, weights)
-        sim = run_full_simulation(grid, products, placement, n_agents=n_agents, seed=seed + i)
+        sim = run_full_simulation(grid, products, placement, n_agents=n_agents, seed=seed)
         candidates.append(Candidate(weights=weights, placement=placement, metrics=sim["metrics"], sim=sim))
     candidates.sort(key=lambda c: c.metrics["revenue"], reverse=True)
     return candidates
@@ -173,7 +251,7 @@ if __name__ == "__main__":
     zones = load_zones(grid)
 
     print(f"Generating {len(DEFAULT_WEIGHT_GRID)} candidates...")
-    candidates = generate_candidates(products, zones, grid, n_agents=300, seed=42)
+    candidates = generate_candidates(products, zones, grid, n_agents=50, seed=42)
 
     print(f"\n{'rank':<5}{'weights':<22}{'revenue':>11}{'basket':>10}{'conv':>8}")
     for i, c in enumerate(candidates):

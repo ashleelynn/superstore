@@ -47,7 +47,7 @@ def persona_from_archetype(arc: Archetype, rng: random.Random) -> Persona:
             impulse_rate=j(0.05, 0.02),
             distance_weight=j(0.20, 0.04),
             novelty_weight=j(0.10, 0.05),
-            softmax_temp=j(0.6, 0.1),
+            softmax_temp=j(1.0, 0.15),
             patience_ticks=int(j(160, 30)),
         )
     if arc.name == "stock_up":
@@ -56,7 +56,7 @@ def persona_from_archetype(arc: Archetype, rng: random.Random) -> Persona:
             impulse_rate=j(0.18, 0.05),
             distance_weight=j(0.06, 0.02),
             novelty_weight=j(0.30, 0.08),
-            softmax_temp=j(1.1, 0.2),
+            softmax_temp=j(1.7, 0.25),
             patience_ticks=int(j(600, 80)),
         )
     # browser
@@ -65,7 +65,7 @@ def persona_from_archetype(arc: Archetype, rng: random.Random) -> Persona:
         impulse_rate=j(0.30, 0.08),
         distance_weight=j(0.04, 0.02),
         novelty_weight=j(0.45, 0.10),
-        softmax_temp=j(1.4, 0.2),
+        softmax_temp=j(2.2, 0.3),
         patience_ticks=int(j(450, 70)),
     )
 
@@ -138,8 +138,12 @@ def _choose_target(agent: Agent, all_zones: list[Zone], grid: np.ndarray, rng: r
     return _softmax_pick(candidates, agent.persona.softmax_temp, rng)
 
 
-def _set_leg(agent: Agent, grid: np.ndarray, target: Zone) -> bool:
-    approach = min(target.approach_cells, key=lambda c: manhattan(agent.pos, c))
+def _set_leg(agent: Agent, grid: np.ndarray, target: Zone, rng: random.Random | None = None) -> bool:
+    # Pick a random nearby approach cell (not always the closest) so groups of
+    # shoppers heading to the same zone don't converge on the exact same spot.
+    cells = sorted(target.approach_cells, key=lambda c: manhattan(agent.pos, c))
+    k = max(1, min(4, len(cells)))
+    approach = (rng.choice(cells[:k]) if rng is not None else cells[0])
     leg = astar(grid, agent.pos, approach)
     if leg is None or len(leg) < 1:
         return False
@@ -181,7 +185,7 @@ def simulate_one(
                 agent.acquired.add(agent.target.name)
                 agent.visited_counts[agent.target.name] = agent.visited_counts.get(agent.target.name, 0) + 1
             target = _choose_target(agent, zones, grid, rng)
-            if target is None or not _set_leg(agent, grid, target):
+            if target is None or not _set_leg(agent, grid, target, rng):
                 break
             if len(agent.leg) <= 1:
                 # already adjacent to target: acquire on next loop iteration
@@ -194,7 +198,7 @@ def simulate_one(
         ):
             alt = _choose_target(agent, zones, grid, rng)
             if alt is not None and alt is not agent.target:
-                _set_leg(agent, grid, alt)
+                _set_leg(agent, grid, alt, rng)
 
         if agent.leg_idx + 1 >= len(agent.leg):
             continue
@@ -215,7 +219,7 @@ def simulate_one(
 
 def run_simulation(
     grid: np.ndarray,
-    n_agents: int = 500,
+    n_agents: int = 50,
     seed: int = 42,
 ) -> tuple[np.ndarray, list[tuple[Archetype, list[tuple[int, int]]]]]:
     rng = random.Random(seed)
@@ -236,7 +240,7 @@ def run_simulation(
 
 if __name__ == "__main__":
     grid = load_grid(GRID_PATH)
-    traffic, runs = run_simulation(grid, n_agents=500, seed=42)
+    traffic, runs = run_simulation(grid, n_agents=50, seed=42)
 
     by_arc: dict[str, list[int]] = {}
     for arc, path in runs:

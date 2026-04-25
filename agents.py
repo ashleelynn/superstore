@@ -96,7 +96,7 @@ def walk_agent(
 
 def run_simulation(
     grid: np.ndarray,
-    n_agents: int = 500,
+    n_agents: int = 50,
     seed: int = 42,
 ) -> tuple[np.ndarray, list[list[tuple[int, int]]]]:
     rng = random.Random(seed)
@@ -147,7 +147,7 @@ def render_heatmap(grid: np.ndarray, traffic: np.ndarray, out_path: str) -> None
 
 if __name__ == "__main__":
     grid = load_grid(GRID_PATH)
-    traffic, paths = run_simulation(grid, n_agents=500, seed=42)
+    traffic, paths = run_simulation(grid, n_agents=50, seed=42)
 
     visited = int((traffic > 0).sum())
     walkable = int(np.isin(grid, list(PASSABLE)).sum())

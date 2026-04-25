@@ -135,7 +135,7 @@ def sample_archetype(rng: random.Random, mix: dict[str, float] = DEFAULT_MIX) ->
 
 def run_simulation(
     grid: np.ndarray,
-    n_agents: int = 500,
+    n_agents: int = 50,
     seed: int = 42,
     mix: dict[str, float] = DEFAULT_MIX,
 ) -> tuple[np.ndarray, list[tuple[Archetype, list[tuple[int, int]]]]]:
@@ -162,7 +162,7 @@ if __name__ == "__main__":
 
     here = os.path.dirname(__file__)
     grid = load_grid(os.path.join(here, "trader_joes_union_square.json"))
-    traffic, runs = run_simulation(grid, n_agents=500, seed=42)
+    traffic, runs = run_simulation(grid, n_agents=50, seed=42)
 
     by_arc: dict[str, list[int]] = {}
     for arc, path in runs:

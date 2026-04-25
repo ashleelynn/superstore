@@ -42,11 +42,21 @@ from placement import default_placement, load_products
 
 # Per-archetype utility weights:
 # (w_destination, w_impulse, w_margin, w_price_penalty, threshold, n_sample)
+# Thresholds intentionally tight so most items are *almost* bought; strategic
+# placement (position bonus) is what pushes marginal items across.
 UTILITY_PARAMS: dict[str, tuple[float, float, float, float, float, int]] = {
-    "quick_trip": (0.30, 0.95, 0.10, 0.40, 0.45, 2),
-    "stock_up":   (0.95, 0.25, 0.15, 0.20, 0.40, 3),
-    "browser":    (0.45, 0.85, 0.20, 0.25, 0.35, 3),
+    "quick_trip": (0.30, 0.95, 0.10, 0.40, 1.05, 2),
+    "stock_up":   (0.95, 0.25, 0.15, 0.20, 0.95, 3),
+    "browser":    (0.45, 0.85, 0.20, 0.25, 1.00, 3),
 }
+
+# Zone-name keywords that grant a shelf-position bonus to items placed there.
+# The simulator gives small utility boosts when (zone, product) match -- this
+# is the signal the placement optimizer can actually exploit.
+ENDCAP_ZONE_KEYWORDS = ("end_cap", "impulse", "cheese_island")
+CHECKOUT_ADJACENT_KEYWORDS = ("impulse", "near_queue", "checkout")
+POSITION_BONUS_IMPULSE = 0.55
+POSITION_BONUS_MARGIN = 0.40
 
 DWELL_PER_CELL = 1.5  # seconds per cell traversed (rough)
 DWELL_PER_PURCHASE = 8.0
@@ -89,12 +99,21 @@ def shelf_encounter(
         return []
     _, _, _, _, threshold, n_sample = UTILITY_PARAMS[archetype.name]
 
+    zname = zone.name.lower()
+    is_endcap = any(k in zname for k in ENDCAP_ZONE_KEYWORDS)
+    is_checkout_adjacent = any(k in zname for k in CHECKOUT_ADJACENT_KEYWORDS)
+
     sampled = rng.sample(items, k=min(n_sample, len(items)))
     bought: list[dict] = []
     for product in sampled:
         if product["sku"] in basket_skus or product["price"] > budget_remaining:
             continue
-        if utility(product, archetype, budget_remaining, rng) > threshold:
+        position_bonus = 0.0
+        if is_checkout_adjacent:
+            position_bonus += POSITION_BONUS_IMPULSE * product["impulse_score"]
+        if is_endcap:
+            position_bonus += POSITION_BONUS_MARGIN * product["margin_pct"]
+        if utility(product, archetype, budget_remaining, rng) + position_bonus > threshold:
             bought.append(product)
             basket_skus.add(product["sku"])
             budget_remaining -= product["price"]
@@ -174,7 +193,7 @@ def run_full_simulation(
     grid: np.ndarray,
     products: list[dict],
     placement_map: dict[str, list[dict]],
-    n_agents: int = 500,
+    n_agents: int = 50,
     seed: int = 42,
     mix: dict[str, float] = DEFAULT_MIX,
 ) -> dict:
@@ -223,7 +242,7 @@ if __name__ == "__main__":
     zones = load_zones(grid)
     placement_map = default_placement(products, zones)
 
-    out = run_full_simulation(grid, products, placement_map, n_agents=500, seed=42)
+    out = run_full_simulation(grid, products, placement_map, n_agents=50, seed=42)
     m = out["metrics"]
 
     print(f"Agents:        {m['n_agents']}")

@@ -20,8 +20,9 @@ SHELF = 1
 ENTRANCE = 2
 CHECKOUT = 3
 BLOCKED = 4
+EXIT = 5
 
-PASSABLE = {WALKABLE, ENTRANCE, CHECKOUT}
+PASSABLE = {WALKABLE, ENTRANCE, CHECKOUT, EXIT}
 
 
 def is_passable(grid: np.ndarray, y: int, x: int) -> bool:

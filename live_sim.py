@@ -24,7 +24,7 @@ import numpy as np
 from agents import Zone, load_zones
 from archetypes import ARCHETYPES, Archetype
 from pathfinding import (
-    CHECKOUT, ENTRANCE, astar, find_cells, is_passable, load_grid, manhattan,
+    CHECKOUT, ENTRANCE, EXIT, astar, find_cells, is_passable, load_grid, manhattan,
 )
 from tick_agent import Agent, persona_from_archetype, _choose_target, _set_leg
 
@@ -32,6 +32,13 @@ GRID_PATH = os.path.join(os.path.dirname(__file__), "trader_joes_union_square.js
 
 OPEN_HOUR = 8.0
 CLOSE_HOUR = 22.0
+
+# One logical agent tick = this many sim minutes. Agent speed/dwell/service
+# are calibrated against this, independent of render frame rate.
+TICK_SIM_MIN = 0.5
+# Hard cap so a single frame can't run an absurd number of agent ticks
+# at very high --speed settings (just clamps the playback, not the sim).
+MAX_TICKS_PER_FRAME = 12
 
 ARCHETYPE_COLORS = {
     "quick_trip": "#e74c3c",
@@ -115,24 +122,43 @@ class CheckoutLane:
 
 
 def build_lanes(grid: np.ndarray, checkouts: list[tuple[int, int]]) -> list[CheckoutLane]:
+    # Front-facing CHECKOUT cells (with WALKABLE directly above) are queue heads.
+    from pathfinding import WALKABLE
+    front = [(y, x) for y, x in checkouts
+             if y > 0 and int(grid[y - 1, x]) == WALKABLE]
+    if not front:
+        front = checkouts
+    front.sort()
+    top_row = min(y for y, _ in front)
+    xs = sorted(x for y, x in front if y == top_row)
+    # Group adjacent xs into runs (each run = one lane aisle); pick middle x.
+    lane_positions: list[tuple[int, int]] = []
+    if xs:
+        run = [xs[0]]
+        for x in xs[1:]:
+            if x == run[-1] + 1:
+                run.append(x)
+            else:
+                lane_positions.append((top_row, run[len(run) // 2]))
+                run = [x]
+        lane_positions.append((top_row, run[len(run) // 2]))
+
     lanes = []
-    for c in checkouts:
+    for c in lane_positions:
         # BFS outward through walkable cells to lay out a queue line.
         seen = {c}
         order = [c]
         q = deque([c])
-        while q and len(order) < 7:
+        while q and len(order) < 15:
             y, x = q.popleft()
-            for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            for dy, dx in ((-1, 0), (0, -1), (0, 1), (1, 0)):
                 ny, nx = y + dy, x + dx
-                if (ny, nx) in seen:
-                    continue
-                if not is_passable(grid, ny, nx):
+                if (ny, nx) in seen or not is_passable(grid, ny, nx):
                     continue
                 seen.add((ny, nx))
                 order.append((ny, nx))
                 q.append((ny, nx))
-        lanes.append(CheckoutLane(pos=c, queue_cells=order[:7]))
+        lanes.append(CheckoutLane(pos=c, queue_cells=order))
     return lanes
 
 
@@ -147,11 +173,12 @@ class LiveAgent:
     inner: Agent
     color: str
     speed: float
-    state: str = "shopping"        # shopping | dwelling | to_checkout | queueing | served | done
+    state: str = "shopping"        # shopping | dwelling | to_checkout | queueing | served | leaving | done
     step_budget: float = 0.0
     dwell_remaining: int = 0
     lane: CheckoutLane | None = None
     queue_pos: int = -1
+    stuck_ticks: int = 0           # consecutive ticks blocked by occupancy
 
 
 def _spawn(grid, zones, entrances, rng, mix, hour_float: float) -> LiveAgent:
@@ -183,15 +210,15 @@ def _start_checkout(la: LiveAgent, lanes: list[CheckoutLane], grid) -> None:
 def _try_advance(la: LiveAgent, occupied: set[tuple[int, int]], rng) -> None:
     """Move along leg by floor(step_budget) cells, respecting occupancy."""
     a = la.inner
+    moved = False
     while la.step_budget >= 1.0:
         if a.leg_idx + 1 >= len(a.leg):
-            return
+            break
         nxt = a.leg[a.leg_idx + 1]
         if nxt in occupied and nxt != a.leg[-1]:
-            # blocked: 30% chance to wait this tick, 70% drop the budget step
-            if rng.random() < 0.3:
-                return
+            # blocked: wait one step's worth of budget
             la.step_budget -= 1.0
+            la.stuck_ticks += 1
             return
         occupied.discard(a.pos)
         a.pos = nxt
@@ -199,14 +226,23 @@ def _try_advance(la: LiveAgent, occupied: set[tuple[int, int]], rng) -> None:
         occupied.add(a.pos)
         a.patience -= 1
         la.step_budget -= 1.0
+        moved = True
+    if moved:
+        la.stuck_ticks = 0
 
 
-def _step_shopping(la, grid, zones, checkouts, lanes, occupied, rng) -> None:
+def _step_shopping(la, grid, zones, checkouts, lanes, occupied, rng, closing: bool) -> None:
     a = la.inner
     list_done = all(z.name in a.acquired for z in a.list_zones)
-    if list_done or a.patience <= 0:
+    if list_done or a.patience <= 0 or closing:
         _start_checkout(la, lanes, grid)
         return
+    # Stuck too long behind a crowded cell — replan a fresh route.
+    if la.stuck_ticks >= 20:
+        la.stuck_ticks = 0
+        a.target = None
+        a.leg = []
+        a.leg_idx = 0
 
     # need a target?
     if a.target is None or a.leg_idx >= len(a.leg) - 1:
@@ -216,7 +252,7 @@ def _step_shopping(la, grid, zones, checkouts, lanes, occupied, rng) -> None:
             la.dwell_remaining = dwell_for(a.target, a.archetype, rng)
             return
         target = _choose_target(a, zones, grid, rng)
-        if target is None or not _set_leg(a, grid, target):
+        if target is None or not _set_leg(a, grid, target, rng):
             _start_checkout(la, lanes, grid)
             return
         if len(a.leg) <= 1:
@@ -226,15 +262,15 @@ def _step_shopping(la, grid, zones, checkouts, lanes, occupied, rng) -> None:
     if rng.random() < a.persona.impulse_rate * 0.25 and a.leg_idx < len(a.leg) - 2:
         alt = _choose_target(a, zones, grid, rng)
         if alt is not None and alt is not a.target:
-            _set_leg(a, grid, alt)
+            _set_leg(a, grid, alt, rng)
 
     la.step_budget += la.speed
     _try_advance(la, occupied, rng)
 
 
-def _step_dwelling(la, grid, zones, lanes, rng) -> None:
+def _step_dwelling(la, grid, zones, lanes, rng, closing: bool) -> None:
     la.dwell_remaining -= 1
-    if la.dwell_remaining > 0:
+    if la.dwell_remaining > 0 and not closing:
         return
     a = la.inner
     if a.target is not None:
@@ -246,12 +282,18 @@ def _step_dwelling(la, grid, zones, lanes, rng) -> None:
     la.state = "shopping"
 
 
-def _step_to_checkout(la, occupied, lanes, rng) -> None:
+def _step_to_checkout(la, occupied, lanes, grid, rng) -> None:
     a = la.inner
     la.step_budget += la.speed
     _try_advance(la, occupied, rng)
-    if a.pos == la.lane.pos or a.leg_idx >= len(a.leg) - 1:
-        # join queue
+    if la.stuck_ticks >= 20:
+        # repath to (possibly different) lane
+        la.stuck_ticks = 0
+        _start_checkout(la, lanes, grid)
+        return
+    # Join the queue as soon as we reach any of the lane's queue cells, not
+    # just the head — the head is usually blocked by the agent being served.
+    if a.pos in la.lane.queue_cells or a.leg_idx >= len(a.leg) - 1:
         la.lane.queue.append(la)
         la.queue_pos = len(la.lane.queue) - 1
         la.state = "queueing"
@@ -271,20 +313,45 @@ def _update_queue_positions(lane: CheckoutLane, occupied: set) -> None:
             occupied.add(la.inner.pos)
 
 
-def _step_lanes(lanes: list[CheckoutLane], occupied: set) -> None:
+def _step_lanes(lanes: list[CheckoutLane], occupied: set, grid, exits) -> None:
     for lane in lanes:
         if lane.serving is None and lane.queue:
             lane.serving = lane.queue.pop(0)
             lane.serving.state = "served"
             n_items = max(1, len(lane.serving.inner.acquired))
-            lane.service_remaining = 6 + int(0.8 * n_items)
+            lane.service_remaining = 2 + int(0.15 * n_items)
         if lane.serving is not None:
             lane.service_remaining -= 1
             if lane.service_remaining <= 0:
-                occupied.discard(lane.serving.inner.pos)
-                lane.serving.state = "done"
+                # Hand the customer off into the open lobby south of the
+                # checkout strip, then path them out the exit door so they
+                # don't have to thread back through the queue cells.
+                la = lane.serving
+                lobby_y = 46
+                lobby_cell = (lobby_y, lane.pos[1])
+                if not is_passable(grid, *lobby_cell):
+                    lobby_cell = la.inner.pos
+                occupied.discard(la.inner.pos)
+                la.inner.pos = lobby_cell
+                occupied.add(la.inner.pos)
+                exit_cell = min(exits, key=lambda e: manhattan(la.inner.pos, e))
+                leg = astar(grid, la.inner.pos, exit_cell)
+                la.inner.leg = leg or [la.inner.pos]
+                la.inner.leg_idx = 0
+                la.state = "leaving"
+                la.lane = None
+                la.step_budget = 0.0
+                la.stuck_ticks = 0
                 lane.serving = None
         _update_queue_positions(lane, occupied)
+
+
+def _step_leaving(la: LiveAgent, occupied: set, rng) -> None:
+    a = la.inner
+    la.step_budget += la.speed
+    _try_advance(la, occupied, rng)
+    if a.leg_idx >= len(a.leg) - 1:
+        la.state = "done"
 
 
 # --- Main loop ---------------------------------------------------------------
@@ -294,18 +361,20 @@ def run_live(start_hour: float = 7.5, sim_min_per_sec: float = 30.0,
              save_path: str | None = None) -> None:
     import matplotlib.pyplot as plt
     from matplotlib.animation import FuncAnimation
-    from matplotlib.colors import ListedColormap
 
     rng = random.Random(seed)
     grid = load_grid(GRID_PATH)
     zones = load_zones(grid)
     entrances = find_cells(grid, ENTRANCE)
     checkouts = find_cells(grid, CHECKOUT)
+    exits = find_cells(grid, EXIT) or entrances  # fall back to entrance if no exit drawn
     lanes = build_lanes(grid, checkouts)
 
-    # Per-frame sim minutes. Each frame = one "tick" of agent decisions.
+    # Per-frame sim minutes. Agent logic runs in fixed-size sim-time ticks
+    # (TICK_SIM_MIN), so behavior is independent of fps / playback speed.
     sim_min_per_frame = sim_min_per_sec / fps
     total_frames = int(days * 24 * 60 / sim_min_per_frame)
+    tick_carry = {"v": 0.0}
 
     agents: list[LiveAgent] = []
     occupied: set[tuple[int, int]] = set()
@@ -313,10 +382,11 @@ def run_live(start_hour: float = 7.5, sim_min_per_sec: float = 30.0,
     spawn_carry = {"v": 0.0}
     sim_minutes = {"v": start_hour * 60.0}
 
-    base_cmap = ListedColormap(["#f7f4ec", "#8b5a2b", "#2ecc71", "#3498db", "#2c3e50"])
+    # Use the rich floor_plan rendering (tiles, walls, shelves, counters) as
+    # the static background so the live sim matches trader_joes_union_square.png.
+    from floor_plan import draw_base
     fig, ax = plt.subplots(figsize=(16, 8.7))
-    ax.imshow(grid, cmap=base_cmap, vmin=0, vmax=4, interpolation="nearest", aspect="equal")
-    ax.set_xticks([]); ax.set_yticks([])
+    draw_base(ax)
 
     # mark checkout lanes
     for L in lanes:
@@ -332,7 +402,7 @@ def run_live(start_hour: float = 7.5, sim_min_per_sec: float = 30.0,
     queue_txt = ax.text(0.99, 1.01, "", transform=ax.transAxes, fontsize=10,
                         va="top", ha="right", color="#1f6feb")
     legend_txt = ax.text(0.01, -0.03,
-                         "● quick_trip   ● stock_up   ● browser   □ checkout",
+                         "● quick_trip   ● stock_up   ● browser   □ checkout   ▮ entrance(green) / exit(orange)",
                          transform=ax.transAxes, fontsize=10, va="top", color="#444")
 
     def update(_):
@@ -350,28 +420,36 @@ def run_live(start_hour: float = 7.5, sim_min_per_sec: float = 30.0,
                 occupied.add(la.inner.pos)
                 spawn_carry["v"] -= 1.0
 
-        # randomize tick order to be fair under crowding
-        rng.shuffle(agents)
-        for la in agents:
-            if la.state == "shopping":
-                _step_shopping(la, grid, zones, checkouts, lanes, occupied, rng)
-            elif la.state == "dwelling":
-                _step_dwelling(la, grid, zones, lanes, rng)
-            elif la.state == "to_checkout":
-                _step_to_checkout(la, occupied, lanes, rng)
-            # queueing/served handled by _step_lanes
+        # Run agent logic in fixed sim-time ticks, regardless of frame rate.
+        tick_carry["v"] += sim_min_per_frame / TICK_SIM_MIN
+        n_ticks = min(MAX_TICKS_PER_FRAME, int(tick_carry["v"]))
+        tick_carry["v"] -= n_ticks
+        closing = not is_open(hour_float)
 
-        _step_lanes(lanes, occupied)
+        for _ in range(n_ticks):
+            rng.shuffle(agents)
+            for la in agents:
+                if la.state == "shopping":
+                    _step_shopping(la, grid, zones, checkouts, lanes, occupied, rng, closing)
+                elif la.state == "dwelling":
+                    _step_dwelling(la, grid, zones, lanes, rng, closing)
+                elif la.state == "to_checkout":
+                    _step_to_checkout(la, occupied, lanes, grid, rng)
+                elif la.state == "leaving":
+                    _step_leaving(la, occupied, rng)
+                # queueing/served handled by _step_lanes
 
-        # collect done
-        still: list[LiveAgent] = []
-        for la in agents:
-            if la.state == "done":
-                completed["n"] += 1
-                occupied.discard(la.inner.pos)
-            else:
-                still.append(la)
-        agents[:] = still
+            _step_lanes(lanes, occupied, grid, exits)
+
+            # collect done
+            still: list[LiveAgent] = []
+            for la in agents:
+                if la.state == "done":
+                    completed["n"] += 1
+                    occupied.discard(la.inner.pos)
+                else:
+                    still.append(la)
+            agents[:] = still
 
         if agents:
             xs = [la.inner.pos[1] for la in agents]

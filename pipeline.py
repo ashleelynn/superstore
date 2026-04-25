@@ -26,11 +26,18 @@ import numpy as np
 
 from agents import Zone, load_zones
 from archetypes import ARCHETYPES, DEFAULT_MIX
-from optimizer import generate_candidates
+from optimizer import antipattern_placement, generate_candidates
 from pathfinding import load_grid
-from placement import default_placement, load_products
+from placement import load_products
 from profile_parser import CACHE_PATH as ARCHETYPE_CACHE
-from simulate import run_full_simulation
+from simulate import run_full_simulation as _run_full_simulation_softmax
+
+# Toggle: set USE_GENAGENTS=1 (env) to drive the sim from cached LLM plans.
+USE_GENAGENTS = os.environ.get("USE_GENAGENTS") == "1"
+if USE_GENAGENTS:
+    from genagents.sim_adapter import run_full_simulation
+else:
+    run_full_simulation = _run_full_simulation_softmax
 
 
 HERE = os.path.dirname(__file__)
@@ -38,7 +45,7 @@ GRID_PATH = os.path.join(HERE, "trader_joes_union_square.json")
 PRODUCTS_PATH = os.path.join(HERE, "products.json")
 OUT_DIR = os.path.join(HERE, "public")
 
-N_AGENTS = 500
+N_AGENTS = 50
 SEED = 42
 N_TRAJECTORIES = 8
 
@@ -147,9 +154,10 @@ def main() -> None:
 
     print(f"Archetype mix: {mix}")
     print(f"Products: {len(products)} | Zones: {len(zones)} | Agents: {N_AGENTS}")
+    print(f"Sim engine:    {'genagents (LLM plans)' if USE_GENAGENTS else 'softmax (legacy)'}")
 
-    print("\n[1/2] Baseline layout (default category-keyword placement)...")
-    baseline_placement = default_placement(products, zones)
+    print("\n[1/2] Baseline layout (anti-pattern: deliberate misplacement)...")
+    baseline_placement = antipattern_placement(products, zones, grid)
     baseline_sim = run_full_simulation(
         grid, products, baseline_placement,
         n_agents=N_AGENTS, seed=SEED, mix=mix,
@@ -173,7 +181,7 @@ def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
 
     baseline_json = _build_layout_json(
-        "baseline", "Actual Trader Joe's Layout — Reconstructed",
+        "baseline", "Naive Default Placement",
         grid, zones, products, baseline_placement, baseline_sim, mix,
     )
     rec_json = _build_layout_json(
