@@ -957,6 +957,20 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
   const [selectedShelf, setSelectedShelf] = useState(null);
   const [selectedSeg, setSelectedSeg] = useState(null);
   const [popPos, setPopPos] = useState(null); // {x,y} in svg coords for hover preview
+  const closeTimerRef = useRef(null);
+  const cancelClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimerRef.current = setTimeout(() => {
+      setHoverShelf(null); setHoverSeg(null); setPopPos(null);
+      closeTimerRef.current = null;
+    }, 220);
+  };
   const [traceOn, setTraceOn] = useState(false);
   const [traceT, setTraceT] = useState(0);
   const displayRev = 199066;
@@ -999,9 +1013,6 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button className="btn-glass" onClick={onReset}>← new run</button>
-          <button className={'btn-glass' + (traceOn ? ' active' : '')} onClick={() => setTraceOn(t => !t)}>
-            {traceOn ? '◼ stop' : '◉'} trace agent
-          </button>
         </div>
       </div>
 
@@ -1043,13 +1054,14 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
             selectedSegIdx={selectedSeg ? selectedSeg.idx : null}
             onHover={(s, seg) => {
               if (s) {
+                cancelClose();
                 setHoverShelf(s);
                 setHoverSeg(seg || null);
                 const ax = seg ? seg.x + seg.w / 2 : s.x + s.w / 2;
                 const ay = seg ? seg.y : s.y;
                 setPopPos({ x: ax, y: ay });
               } else if (!selectedShelf) {
-                setHoverShelf(null); setHoverSeg(null); setPopPos(null);
+                scheduleClose();
               }
             }}
             onClick={(s, seg) => {
@@ -1075,7 +1087,9 @@ function ResultsScreen({ onReset, tweaks, setTweaks }) {
               segment={hoverSeg}
               pos={popPos}
               pinned={!!selectedShelf}
-              onClose={() => { setSelectedShelf(null); setSelectedSeg(null); setHoverShelf(null); setHoverSeg(null); setPopPos(null); }}
+              onPopoverEnter={cancelClose}
+              onPopoverLeave={() => { if (!selectedShelf) scheduleClose(); }}
+              onClose={() => { cancelClose(); setSelectedShelf(null); setSelectedSeg(null); setHoverShelf(null); setHoverSeg(null); setPopPos(null); }}
             />
           )}
         </div>
@@ -1151,7 +1165,7 @@ function FloorPanel({ title, subtitle, shelves, heat, mode, dim, onHover, varian
 }
 
 /* ─── Shelf Popover (opening box) ───────────────────── */
-function ShelfPopover({ shelf, segment, pos, pinned, onClose }) {
+function ShelfPopover({ shelf, segment, pos, pinned, onClose, onPopoverEnter, onPopoverLeave }) {
   // If a segment is provided, show only items whose name/brand matches the segment label,
   // falling back to all items in the category. Group by brand inside the popover.
   const allInCat = PRODUCTS.filter(p => p.cat === shelf.cat);
@@ -1194,13 +1208,16 @@ function ShelfPopover({ shelf, segment, pos, pinned, onClose }) {
     ? `${prettyLabel(shelf.label) || 'Endcap'} › ${prettyLabel(segment.label)}`
     : (prettyLabel(shelf.label) || 'Endcap');
   return (
-    <div className="shelf-pop" style={{
-      position: 'absolute',
-      left, top,
-      transform,
-      width: 300, zIndex: 30,
-      pointerEvents: pinned ? 'auto' : 'none',
-    }}>
+    <div className="shelf-pop"
+      onMouseEnter={onPopoverEnter}
+      onMouseLeave={onPopoverLeave}
+      style={{
+        position: 'absolute',
+        left, top,
+        transform,
+        width: 300, zIndex: 30,
+        pointerEvents: 'auto',
+      }}>
       <div className="glass-strong glass" style={{
         padding: 14, borderRadius: 18,
         animation: 'boxOpen 320ms cubic-bezier(.34,1.56,.64,1) both',
