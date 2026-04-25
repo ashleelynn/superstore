@@ -43,6 +43,8 @@ export function useSimFeed(intervalMs = 40) {
             totalFrames: data.total_frames,
             openHour: data.open_hour,
             closeHour: data.close_hour,
+            fps: data.fps,
+            totalAgents: Array.isArray(data.agents) ? data.agents.length : 0,
             loadProgress: 1,
           }));
         }, wait);
@@ -105,6 +107,8 @@ export function useSimFeed(intervalMs = 40) {
         hour: fr.h,
         openHour: data.open_hour,
         closeHour: data.close_hour,
+        fps: data.fps,
+        totalAgents: data.agents.length,
         connected: true,
         loaded: true,
       }));
