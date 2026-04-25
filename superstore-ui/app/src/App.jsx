@@ -585,8 +585,8 @@ const PHASES = [
 ];
 
 function pickPhaseIdx(feed) {
-  if (!feed.connected || feed.totalFrames === 0) return 0;
-  if (feed.frame >= feed.totalFrames && feed.agents.length === 0) return 2;
+  if (!feed.loaded) return 0;
+  if (feed.done) return 2;
   return 1;
 }
 
@@ -597,7 +597,7 @@ function fmtClock(h) {
   return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
 }
 
-function LoadingScreen({ progress, currentStep, agents, t, tweaks, feed }) {
+function LoadingScreen({ progress, currentStep, agents, t, tweaks, feed, onComplete }) {
   const live = feed?.connected && feed.totalFrames > 0;
   const hour = live ? feed.hour : null;
   const openHour = live ? feed.openHour : 8;
@@ -763,6 +763,22 @@ function LoadingScreen({ progress, currentStep, agents, t, tweaks, feed }) {
                 );
               })}
             </div>
+            {currentStep === 2 && (
+              <button
+                onClick={onComplete}
+                className="pressable"
+                style={{
+                  marginTop: 14, width: '100%', padding: '12px 16px',
+                  borderRadius: 12, border: 'none', cursor: 'pointer',
+                  background: 'var(--ink)', color: 'var(--lime)',
+                  fontFamily: 'Geist Mono', fontSize: 12,
+                  letterSpacing: '0.08em', textTransform: 'uppercase',
+                  fontWeight: 600,
+                }}
+              >
+                view insights →
+              </button>
+            )}
           </div>
 
           <div className="glass-dark" style={{ padding: 18 }}>
@@ -1277,7 +1293,7 @@ function App() {
   const [currentStep, setCurrentStep] = useState(0);
   const [t, setT] = useState(0);
   const synthAgents = useMemo(() => makeAgents(42, tweaks.agentCount), [tweaks.agentCount]);
-  const feed = useSimFeed(step === 'loading' ? 250 : null);
+  const feed = useSimFeed(step === 'loading' ? 40 : null);
   // On the sim screen the agents are the genagents feed *only*. We never
   // show the synthetic fallback there — better to show an empty floor with
   // a "waiting for feed" pill than to lie with hardcoded paths.
@@ -1294,10 +1310,20 @@ function App() {
   // gentle synthetic ramp so the synthetic agents still animate without a sim.
   useEffect(() => {
     if (step !== 'loading') return;
-    if (feed.connected && feed.totalFrames > 0) {
-      const p = Math.min(1, feed.frame / feed.totalFrames);
-      setProgress(p); setT(p);
-      setCurrentStep(pickPhaseIdx(feed));
+    setCurrentStep(pickPhaseIdx(feed));
+    if (feed.done) {
+      setProgress(1); setT(1);
+      return;
+    }
+    if (feed.loaded && feed.totalFrames > 0) {
+      // 10% allocated to "loading plans"; remaining 90% tracks frame playback.
+      const playP = Math.min(1, feed.frame / feed.totalFrames);
+      setProgress(0.1 + 0.9 * playP); setT(playP);
+      return;
+    }
+    if (!feed.loaded) {
+      setProgress(0.1 * (feed.loadProgress || 0));
+      setT(0);
       return;
     }
     // No live feed: slow synthetic ramp so the floor still has motion.
@@ -1311,7 +1337,7 @@ function App() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [step, feed.connected, feed.frame, feed.totalFrames, feed.agents.length, tweaks.simSpeed]);
+  }, [step, feed.loaded, feed.done, feed.loadProgress, feed.frame, feed.totalFrames, feed.agents.length, tweaks.simSpeed]);
 
   // Don't auto-advance — the user clicks through to Results when ready.
   // (With --loop the snapshot restarts; without it, the floor empties and
@@ -1325,7 +1351,7 @@ function App() {
       }} />
       <main className="scroll" style={{ flex: 1, overflow: 'auto' }}>
         {step === 'input' && <InputScreen profile={profile} setProfile={setProfile} onGenerate={() => setStep('loading')} tweaks={tweaks} />}
-        {step === 'loading' && <LoadingScreen progress={progress} currentStep={currentStep} agents={agents} t={t} tweaks={tweaks} feed={feed} />}
+        {step === 'loading' && <LoadingScreen progress={progress} currentStep={currentStep} agents={agents} t={t} tweaks={tweaks} feed={feed} onComplete={() => setStep('results')} />}
         {step === 'results' && <ResultsScreen onReset={() => setStep('input')} tweaks={tweaks} />}
       </main>
 
