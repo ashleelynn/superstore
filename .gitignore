@@ -12,3 +12,4 @@ build/
 *.ipynb_checkpoints/
 *.png
 !schemas/*.png
+!superstore-ui/app/public/*.png

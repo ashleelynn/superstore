@@ -167,7 +167,10 @@ def main() -> None:
           f"conv={baseline_sim['metrics']['conversion']*100:.1f}%")
 
     print("\n[2/2] Recommendation layout (heuristic optimizer)...")
-    candidates = generate_candidates(products, zones, grid, n_agents=N_AGENTS, seed=SEED)
+    candidates = generate_candidates(
+        products, zones, grid, n_agents=N_AGENTS, seed=SEED,
+        mix=mix, simulate_fn=run_full_simulation,
+    )
     best = candidates[0]
     print(f"  weights={best.weights}  "
           f"revenue=${best.metrics['revenue']:.2f}  "

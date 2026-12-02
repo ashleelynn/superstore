@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix superstore-ui/app ci",
+  "buildCommand": "npm --prefix superstore-ui/app run build",
+  "outputDirectory": "superstore-ui/app/dist"
+}

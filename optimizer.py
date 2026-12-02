@@ -234,11 +234,14 @@ def generate_candidates(
     weight_grid: list[tuple[float, float, float]] = DEFAULT_WEIGHT_GRID,
     n_agents: int = 50,
     seed: int = 42,
+    mix: dict[str, float] | None = None,
+    simulate_fn=run_full_simulation,
 ) -> list[Candidate]:
     candidates: list[Candidate] = []
+    sim_kwargs = {"mix": mix} if mix is not None else {}
     for weights in weight_grid:
         placement = heuristic_placement(products, zones, grid, weights)
-        sim = run_full_simulation(grid, products, placement, n_agents=n_agents, seed=seed)
+        sim = simulate_fn(grid, products, placement, n_agents=n_agents, seed=seed, **sim_kwargs)
         candidates.append(Candidate(weights=weights, placement=placement, metrics=sim["metrics"], sim=sim))
     candidates.sort(key=lambda c: c.metrics["revenue"], reverse=True)
     return candidates

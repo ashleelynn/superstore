@@ -1,0 +1,7 @@
+.claude
+.venv
+venv
+__pycache__
+*.pyc
+superstore-ui/app/node_modules
+superstore-ui/app/dist
